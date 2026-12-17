@@ -42,3 +42,15 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# .NET generated files
+**/bin/
+**/obj/
+.vs/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/appsettings.*.local.json

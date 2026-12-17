@@ -1,344 +1,3424 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- =========================================================
+     ECONEXUS - LANDING PAGE
+========================================================= -->
 
-<style>
-  :host {
-    --bright-blue: oklch(51.01% 0.274 263.83);
-    --electric-violet: oklch(53.18% 0.28 296.97);
-    --french-violet: oklch(47.66% 0.246 305.88);
-    --vivid-pink: oklch(69.02% 0.277 332.77);
-    --hot-red: oklch(61.42% 0.238 15.34);
-    --orange-red: oklch(63.32% 0.24 31.68);
+@if (selectedSection === 'home') {
 
-    --gray-900: oklch(19.37% 0.006 300.98);
-    --gray-700: oklch(36.98% 0.014 302.71);
-    --gray-400: oklch(70.9% 0.015 304.04);
+<main class="landing-page">
 
-    --red-to-pink-to-purple-vertical-gradient: linear-gradient(
-      180deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
-    );
+  <header class="landing-topbar">
 
-    --red-to-pink-to-purple-horizontal-gradient: linear-gradient(
-      90deg,
-      var(--orange-red) 0%,
-      var(--vivid-pink) 50%,
-      var(--electric-violet) 100%
-    );
+    <a class="landing-brand" (click)="showSection('home')">
+      <span class="landing-brand-icon">✦</span>
 
-    --pill-accent: var(--bright-blue);
+      <span>
+        ECO<span class="brand-accent">NEXUS</span>
+      </span>
+    </a>
 
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-    box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    display: block;
-    height: 100dvh;
-  }
+    <span class="landing-top-label">
+      SMART CAMPUS • SUSTAINABLE FUTURE
+    </span>
 
-  h1 {
-    font-size: 3.125rem;
-    color: var(--gray-900);
-    font-weight: 500;
-    line-height: 100%;
-    letter-spacing: -0.125rem;
-    margin: 0;
-    font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-  }
+  </header>
 
-  p {
-    margin: 0;
-    color: var(--gray-700);
-  }
+  <section class="landing-hero">
 
-  main {
-    width: 100%;
-    min-height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
-    box-sizing: inherit;
-    position: relative;
-  }
+    <div class="landing-copy">
 
-  .angular-logo {
-    max-width: 9.2rem;
-  }
-
-  .content {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    max-width: 700px;
-    margin-bottom: 3rem;
-  }
-
-  .content h1 {
-    margin-top: 1.75rem;
-  }
-
-  .content p {
-    margin-top: 1.5rem;
-  }
-
-  .divider {
-    width: 1px;
-    background: var(--red-to-pink-to-purple-vertical-gradient);
-    margin-inline: 0.5rem;
-  }
-
-  .pill-group {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-  }
-
-  .pill {
-    display: flex;
-    align-items: center;
-    --pill-accent: var(--bright-blue);
-    background: color-mix(in srgb, var(--pill-accent) 5%, transparent);
-    color: var(--pill-accent);
-    padding-inline: 0.75rem;
-    padding-block: 0.375rem;
-    border-radius: 2.75rem;
-    border: 0;
-    transition: background 0.3s ease;
-    font-family: var(--inter-font);
-    font-size: 0.875rem;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 1.4rem;
-    letter-spacing: -0.00875rem;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .pill:hover {
-    background: color-mix(in srgb, var(--pill-accent) 15%, transparent);
-  }
-
-  .pill-group .pill:nth-child(6n + 1) {
-    --pill-accent: var(--bright-blue);
-  }
-  .pill-group .pill:nth-child(6n + 2) {
-    --pill-accent: var(--electric-violet);
-  }
-  .pill-group .pill:nth-child(6n + 3) {
-    --pill-accent: var(--french-violet);
-  }
-
-  .pill-group .pill:nth-child(6n + 4),
-  .pill-group .pill:nth-child(6n + 5),
-  .pill-group .pill:nth-child(6n + 6) {
-    --pill-accent: var(--hot-red);
-  }
-
-  .pill-group svg {
-    margin-inline-start: 0.25rem;
-  }
-
-  .social-links {
-    display: flex;
-    align-items: center;
-    gap: 0.73rem;
-    margin-top: 1.5rem;
-  }
-
-  .social-links path {
-    transition: fill 0.3s ease;
-    fill: var(--gray-400);
-  }
-
-  .social-links a:hover svg path {
-    fill: var(--gray-900);
-  }
-
-  @media screen and (max-width: 650px) {
-    .content {
-      flex-direction: column;
-      width: max-content;
-    }
-
-    .divider {
-      height: 1px;
-      width: 100%;
-      background: var(--red-to-pink-to-purple-horizontal-gradient);
-      margin-block: 1.5rem;
-    }
-  }
-</style>
-
-<main class="main">
-  <div class="content">
-    <div class="left-side">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 982 239"
-        fill="none"
-        class="angular-logo"
-      >
-        <g clip-path="url(#a)">
-          <path
-            fill="url(#b)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-          <path
-            fill="url(#c)"
-            d="M388.676 191.625h30.849L363.31 31.828h-35.758l-56.215 159.797h30.848l13.174-39.356h60.061l13.256 39.356Zm-65.461-62.675 21.602-64.311h1.227l21.602 64.311h-44.431Zm126.831-7.527v70.202h-28.23V71.839h27.002v20.374h1.392c2.782-6.71 7.2-12.028 13.255-15.956 6.056-3.927 13.584-5.89 22.503-5.89 8.264 0 15.465 1.8 21.684 5.318 6.137 3.518 10.964 8.673 14.319 15.382 3.437 6.71 5.074 14.81 4.992 24.383v76.175h-28.23v-71.92c0-8.019-2.046-14.237-6.219-18.819-4.173-4.5-9.819-6.791-17.102-6.791-4.91 0-9.328 1.063-13.174 3.272-3.846 2.128-6.792 5.237-9.001 9.328-2.046 4.009-3.191 8.918-3.191 14.728ZM589.233 239c-10.147 0-18.82-1.391-26.103-4.091-7.282-2.7-13.092-6.382-17.511-10.964-4.418-4.582-7.528-9.655-9.164-15.219l25.448-6.136c1.145 2.372 2.782 4.663 4.991 6.954 2.209 2.291 5.155 4.255 8.837 5.81 3.683 1.554 8.428 2.291 14.074 2.291 8.019 0 14.647-1.964 19.884-5.81 5.237-3.845 7.856-10.227 7.856-19.064v-22.665h-1.391c-1.473 2.946-3.601 5.892-6.383 9.001-2.782 3.109-6.464 5.645-10.965 7.691-4.582 2.046-10.228 3.109-17.101 3.109-9.165 0-17.511-2.209-25.039-6.545-7.446-4.337-13.42-10.883-17.757-19.474-4.418-8.673-6.628-19.473-6.628-32.565 0-13.091 2.21-24.301 6.628-33.383 4.419-9.082 10.311-15.955 17.839-20.7 7.528-4.746 15.874-7.037 25.039-7.037 7.037 0 12.846 1.145 17.347 3.518 4.582 2.373 8.182 5.236 10.883 8.51 2.7 3.272 4.746 6.382 6.137 9.327h1.554v-19.8h27.821v121.749c0 10.228-2.454 18.737-7.364 25.447-4.91 6.709-11.538 11.7-20.048 15.055-8.509 3.355-18.165 4.991-28.884 4.991Zm.245-71.266c5.974 0 11.047-1.473 15.302-4.337 4.173-2.945 7.446-7.118 9.573-12.519 2.21-5.482 3.274-12.027 3.274-19.637 0-7.609-1.064-14.155-3.274-19.8-2.127-5.646-5.318-10.064-9.491-13.255-4.174-3.11-9.329-4.746-15.384-4.746s-11.537 1.636-15.792 4.91c-4.173 3.272-7.365 7.772-9.492 13.418-2.128 5.727-3.191 12.191-3.191 19.392 0 7.2 1.063 13.745 3.273 19.228 2.127 5.482 5.318 9.736 9.573 12.764 4.174 3.027 9.41 4.582 15.629 4.582Zm141.56-26.51V71.839h28.23v119.786h-27.412v-21.273h-1.227c-2.7 6.709-7.119 12.191-13.338 16.446-6.137 4.255-13.747 6.382-22.748 6.382-7.855 0-14.81-1.718-20.783-5.237-5.974-3.518-10.72-8.591-14.075-15.382-3.355-6.709-5.073-14.891-5.073-24.464V71.839h28.312v71.921c0 7.609 2.046 13.664 6.219 18.083 4.173 4.5 9.655 6.709 16.365 6.709 4.173 0 8.183-.982 12.111-3.028 3.927-2.045 7.118-5.072 9.655-9.082 2.537-4.091 3.764-9.164 3.764-15.218Zm65.707-109.395v159.796h-28.23V31.828h28.23Zm44.841 162.169c-7.61 0-14.402-1.391-20.457-4.091-6.055-2.7-10.883-6.791-14.32-12.109-3.518-5.319-5.237-11.946-5.237-19.801 0-6.791 1.228-12.355 3.765-16.773 2.536-4.419 5.891-7.937 10.228-10.637 4.337-2.618 9.164-4.664 14.647-6.055 5.4-1.391 11.046-2.373 16.856-3.027 7.037-.737 12.683-1.391 17.102-1.964 4.337-.573 7.528-1.555 9.574-2.782 1.963-1.309 3.027-3.273 3.027-5.973v-.491c0-5.891-1.718-10.391-5.237-13.664-3.518-3.191-8.51-4.828-15.056-4.828-6.955 0-12.356 1.473-16.447 4.5-4.009 3.028-6.71 6.546-8.183 10.719l-26.348-3.764c2.046-7.282 5.483-13.336 10.31-18.328 4.746-4.909 10.638-8.59 17.511-11.045 6.955-2.455 14.565-3.682 22.912-3.682 5.809 0 11.537.654 17.265 2.045s10.965 3.6 15.711 6.71c4.746 3.109 8.51 7.282 11.455 12.6 2.864 5.318 4.337 11.946 4.337 19.883v80.184h-27.166v-16.446h-.9c-1.719 3.355-4.092 6.464-7.201 9.328-3.109 2.864-6.955 5.237-11.619 6.955-4.828 1.718-10.229 2.536-16.529 2.536Zm7.364-20.701c5.646 0 10.556-1.145 14.729-3.354 4.173-2.291 7.364-5.237 9.655-9.001 2.292-3.763 3.355-7.854 3.355-12.273v-14.155c-.9.737-2.373 1.391-4.5 2.046-2.128.654-4.419 1.145-7.037 1.636-2.619.491-5.155.9-7.692 1.227-2.537.328-4.746.655-6.628.901-4.173.572-8.019 1.472-11.292 2.781-3.355 1.31-5.973 3.11-7.855 5.401-1.964 2.291-2.864 5.318-2.864 8.918 0 5.237 1.882 9.164 5.728 11.782 3.682 2.782 8.51 4.091 14.401 4.091Zm64.643 18.328V71.839h27.412v19.965h1.227c2.21-6.955 5.974-12.274 11.292-16.038 5.319-3.763 11.456-5.645 18.329-5.645 1.555 0 3.355.082 5.237.163 1.964.164 3.601.328 4.91.573v25.938c-1.227-.41-3.109-.819-5.646-1.146a58.814 58.814 0 0 0-7.446-.49c-5.155 0-9.738 1.145-13.829 3.354-4.091 2.209-7.282 5.236-9.655 9.164-2.373 3.927-3.519 8.427-3.519 13.5v70.448h-28.312ZM222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"
-          />
-        </g>
-        <defs>
-          <radialGradient
-            id="c"
-            cx="0"
-            cy="0"
-            r="1"
-            gradientTransform="rotate(118.122 171.182 60.81) scale(205.794)"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#FF41F8" />
-            <stop offset=".707" stop-color="#FF41F8" stop-opacity=".5" />
-            <stop offset="1" stop-color="#FF41F8" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient
-            id="b"
-            x1="0"
-            x2="982"
-            y1="192"
-            y2="192"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stop-color="#F0060B" />
-            <stop offset="0" stop-color="#F0070C" />
-            <stop offset=".526" stop-color="#CC26D5" />
-            <stop offset="1" stop-color="#7702FF" />
-          </linearGradient>
-          <clipPath id="a"><path fill="#fff" d="M0 0h982v239H0z" /></clipPath>
-        </defs>
-      </svg>
-      <h1>Hello, {{ title() }}</h1>
-      <p>Congratulations! Your app is running. 🎉</p>
-    </div>
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <div class="pill-group">
-        @for (item of [
-          { title: 'Explore the Docs', link: 'https://angular.dev' },
-          { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
-          { title: 'Prompt and best practices for AI', link: 'https://angular.dev/ai/develop-with-ai'},
-          { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
-          { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
-          { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
-        ]; track item.title) {
-          <a
-            class="pill"
-            [href]="item.link"
-            target="_blank"
-            rel="noopener"
-          >
-            <span>{{ item.title }}</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              height="14"
-              viewBox="0 -960 960 960"
-              width="14"
-              fill="currentColor"
-            >
-              <path
-                d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h560v-280h80v280q0 33-23.5 56.5T760-120H200Zm188-212-56-56 372-372H560v-80h280v280h-80v-144L388-332Z"
-              />
-            </svg>
-          </a>
-        }
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        INTELLIGENT CAMPUS MANAGEMENT
       </div>
-      <div class="social-links">
-        <a
-          href="https://github.com/angular/angular"
-          aria-label="Github"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="25"
-            height="24"
-            viewBox="0 0 25 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Github"
-          >
-            <path
-              d="M12.3047 0C5.50634 0 0 5.50942 0 12.3047C0 17.7423 3.52529 22.3535 8.41332 23.9787C9.02856 24.0946 9.25414 23.7142 9.25414 23.3871C9.25414 23.0949 9.24389 22.3207 9.23876 21.2953C5.81601 22.0377 5.09414 19.6444 5.09414 19.6444C4.53427 18.2243 3.72524 17.8449 3.72524 17.8449C2.61064 17.082 3.81137 17.0973 3.81137 17.0973C5.04697 17.1835 5.69604 18.3647 5.69604 18.3647C6.79321 20.2463 8.57636 19.7029 9.27978 19.3881C9.39052 18.5924 9.70736 18.0499 10.0591 17.7423C7.32641 17.4347 4.45429 16.3765 4.45429 11.6618C4.45429 10.3185 4.9311 9.22133 5.72065 8.36C5.58222 8.04931 5.16694 6.79833 5.82831 5.10337C5.82831 5.10337 6.85883 4.77319 9.2121 6.36459C10.1965 6.09082 11.2424 5.95546 12.2883 5.94931C13.3342 5.95546 14.3801 6.09082 15.3644 6.36459C17.7023 4.77319 18.7328 5.10337 18.7328 5.10337C19.3942 6.79833 18.9789 8.04931 18.8559 8.36C19.6403 9.22133 20.1171 10.3185 20.1171 11.6618C20.1171 16.3888 17.2409 17.4296 14.5031 17.7321C14.9338 18.1012 15.3337 18.8559 15.3337 20.0084C15.3337 21.6552 15.3183 22.978 15.3183 23.3779C15.3183 23.7009 15.5336 24.0854 16.1642 23.9623C21.0871 22.3484 24.6094 17.7341 24.6094 12.3047C24.6094 5.50942 19.0999 0 12.3047 0Z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://x.com/angular"
-          aria-label="X"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="X"
-          >
-            <path
-              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-            />
-          </svg>
-        </a>
-        <a
-          href="https://www.youtube.com/channel/UCbn1OgGei-DV7aSRo_HaAiw"
-          aria-label="Youtube"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg
-            width="29"
-            height="20"
-            viewBox="0 0 29 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            alt="Youtube"
-          >
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M27.4896 1.52422C27.9301 1.96749 28.2463 2.51866 28.4068 3.12258C29.0004 5.35161 29.0004 10 29.0004 10C29.0004 10 29.0004 14.6484 28.4068 16.8774C28.2463 17.4813 27.9301 18.0325 27.4896 18.4758C27.0492 18.9191 26.5 19.2389 25.8972 19.4032C23.6778 20 14.8068 20 14.8068 20C14.8068 20 5.93586 20 3.71651 19.4032C3.11363 19.2389 2.56449 18.9191 2.12405 18.4758C1.68361 18.0325 1.36732 17.4813 1.20683 16.8774C0.613281 14.6484 0.613281 10 0.613281 10C0.613281 10 0.613281 5.35161 1.20683 3.12258C1.36732 2.51866 1.68361 1.96749 2.12405 1.52422C2.56449 1.08095 3.11363 0.76113 3.71651 0.596774C5.93586 0 14.8068 0 14.8068 0C14.8068 0 23.6778 0 25.8972 0.596774C26.5 0.76113 27.0492 1.08095 27.4896 1.52422ZM19.3229 10L11.9036 5.77905V14.221L19.3229 10Z"
-            />
-          </svg>
-        </a>
+
+      <h1>
+        Run your campus
+        <span>smarter & greener.</span>
+      </h1>
+
+      <p class="landing-description">
+        EcoNexus brings campus departments, classrooms,
+        equipment and energy insights together in one
+        centralized resource management platform.
+      </p>
+
+      <div class="landing-actions">
+
+        <button
+          class="landing-primary"
+          type="button"
+          (click)="showSection('login')">
+
+          Enter EcoNexus →
+
+        </button>
+
+        <span class="landing-note">
+          Built for smarter campus operations and informed decisions
+        </span>
+
       </div>
+
+      <div class="landing-trust">
+
+        <div>
+          <strong>01</strong>
+          <span>SPACE & RESOURCE<br>MANAGEMENT</span>
+        </div>
+
+        <div>
+          <strong>02</strong>
+          <span>ENERGY<br>MONITORING</span>
+        </div>
+
+        <div>
+          <strong>03</strong>
+          <span>DATA-DRIVEN<br>DECISIONS</span>
+        </div>
+
+      </div>
+
     </div>
-  </div>
+
+    <div class="landing-visual">
+
+      <div class="visual-orbit orbit-one"></div>
+      <div class="visual-orbit orbit-two"></div>
+      <div class="visual-glow"></div>
+
+      <div class="visual-sun">✦</div>
+
+      <div class="campus-building">
+
+        <div class="building-roof"></div>
+
+        <div class="building-body">
+
+          <div class="building-sign">
+            SMART CAMPUS
+          </div>
+
+          <div class="building-windows">
+            <i></i><i></i><i></i>
+            <i></i><i></i><i></i>
+            <i></i><i></i><i></i>
+          </div>
+
+          <div class="building-door"></div>
+
+        </div>
+
+        <div class="building-base"></div>
+
+      </div>
+
+      <div class="visual-tree tree-left">
+        <span></span>
+      </div>
+
+      <div class="visual-tree tree-right">
+        <span></span>
+      </div>
+
+      <div class="visual-chip chip-energy">
+        <b>⚡</b>
+        <span>ENERGY<br><strong>OPTIMIZATION</strong></span>
+      </div>
+
+      <div class="visual-chip chip-resource">
+        <b>⌂</b>
+        <span>CAMPUS<br><strong>RESOURCES</strong></span>
+      </div>
+
+      <div class="visual-caption">
+        A connected campus ecosystem
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer class="landing-bottom">
+
+    <div>
+      <span class="bottom-mark">✦</span>
+      CAMPUS RESOURCE UTILIZATION & ENERGY OPTIMIZATION
+    </div>
+
+    <p>EcoNexus • Smarter Campus. Sustainable Future.</p>
+
+  </footer>
+
 </main>
 
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+} @else if (selectedSection === 'login') {
+
+<!-- =========================================================
+     LOGIN PAGE
+========================================================= -->
+
+<main class="login-page">
+  <section class="login-card">
+    <a class="login-brand" (click)="showSection('home')" role="button" tabindex="0">
+      <span class="login-brand-mark">✦</span>
+      <span><strong>ECO<span>NEXUS</span></strong><small>SMART CAMPUS PLATFORM</small></span>
+    </a>
+    <div class="login-heading">
+      <span class="login-eyebrow">SECURE WORKSPACE ACCESS</span>
+      <h1>Welcome back</h1>
+      <p>Sign in to manage campus resources, energy and operations.</p>
+    </div>
+    <form class="login-form" (ngSubmit)="login()">
+      <label for="login-role">Sign in as</label>
+      <select id="login-role" name="role" [(ngModel)]="selectedRole">
+        <option value="Administrator">Administrator</option>
+        <option value="Facility Manager">Facility Manager</option>
+      </select>
+      <label for="login-email">Username or email address</label>
+      <input id="login-email" name="email" type="text" [(ngModel)]="loginEmail" placeholder="Enter your username or email" autocomplete="username" required>
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" [(ngModel)]="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+      @if (loginError) { <p class="login-error" role="alert">{{ loginError }}</p> }
+      <button class="login-submit" type="submit">Sign in to EcoNexus <span>→</span></button>
+    </form>
+    @if (authMessage) { <p class="success-message" role="status">{{ authMessage }}</p> }
+    <div class="auth-links">
+      <button type="button" class="login-back" (click)="showSection('forgot-password')">Forgot password?</button>
+      <button type="button" class="login-back" (click)="startRegistration('Administrator')">Register Administrator</button>
+      <button type="button" class="login-back" (click)="startRegistration('Facility Manager')">Register Facility Manager</button>
+      <button type="button" class="login-back" (click)="showSection('bootstrap')">First administrator setup</button>
+    </div>
+    <button class="login-back" type="button" (click)="showSection('home')">← Back to home</button>
+  </section>
+  <aside class="login-aside">
+    <span class="login-aside-tag">SMARTER CAMPUS OPERATIONS</span>
+    <h2>One campus.<br><em>Connected decisions.</em></h2>
+    <p>Monitor spaces, equipment and energy usage from one organized workspace.</p>
+    <div class="login-aside-points"><span>✓ Resource management</span><span>✓ Energy insights</span><span>✓ Maintenance visibility</span></div>
+    <div class="login-orbit">✦</div>
+  </aside>
+</main>
+
+} @else if (selectedSection === 'register-administrator' || selectedSection === 'register-facility-manager') {
+
+<main class="login-page">
+  <section class="login-card">
+    <a class="login-brand" (click)="showSection('home')" role="button" tabindex="0">
+      <span class="login-brand-mark">✦</span>
+      <span><strong>ECO<span>NEXUS</span></strong><small>SMART CAMPUS PLATFORM</small></span>
+    </a>
+    <div class="login-heading">
+      <span class="login-eyebrow">ACCOUNT REQUEST</span>
+      <h1>Register {{ registrationRole }}</h1>
+      <p>New accounts remain pending until an existing Administrator reviews the request.</p>
+    </div>
+    <form class="login-form" #registrationNgForm="ngForm" (ngSubmit)="submitRegistration()">
+      <label for="register-name">Full name</label>
+      <input id="register-name" name="fullName" #registerName="ngModel"
+        [(ngModel)]="registrationForm.fullName" (ngModelChange)="clearRegistrationFieldError('fullname')"
+        required maxlength="100" autocomplete="name">
+      @if (registerName.invalid && (registerName.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Full name is required.</span>
+      } @else if (registrationForm.fullName && !isRegistrationNameValid(registrationForm.fullName) &&
+          (registerName.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Enter a valid name using letters and normal name separators.</span>
+      }
+      @if (registrationFieldErrors['fullname']) {
+        <span class="login-error" role="alert">{{ registrationFieldErrors['fullname'] }}</span>
+      }
+      <label for="register-employee">Employee ID</label>
+      <input id="register-employee" name="employeeId" #registerEmployee="ngModel"
+        [(ngModel)]="registrationForm.employeeId" (ngModelChange)="clearRegistrationFieldError('employeeid')"
+        required maxlength="50">
+      @if ((registerEmployee.touched || registrationSubmitted) &&
+          (!registrationForm.employeeId.trim() || registerEmployee.invalid)) {
+        <span class="login-error" role="alert">Employee ID is required.</span>
+      }
+      @if (registrationFieldErrors['employeeid']) {
+        <span class="login-error" role="alert">{{ registrationFieldErrors['employeeid'] }}</span>
+      }
+      <label for="register-department">Department</label>
+      <select id="register-department" name="department" #registerDepartment="ngModel"
+        [(ngModel)]="registrationForm.department" (ngModelChange)="clearRegistrationFieldError('department')"
+        required>
+        <option value="">Select a registered department</option>
+        @for (department of departments; track department.departmentId) {
+          <option [value]="department.departmentName">{{ department.departmentName }}</option>
+        }
+      </select>
+      @if (registerDepartment.invalid && (registerDepartment.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Select a registered department.</span>
+      }
+      @if (registrationFieldErrors['department']) {
+        <span class="login-error" role="alert">{{ registrationFieldErrors['department'] }}</span>
+      }
+      <label for="register-email">Email address</label>
+      <input id="register-email" name="email" #registerEmail="ngModel"
+        type="email" [(ngModel)]="registrationForm.email"
+        (ngModelChange)="clearRegistrationFieldError('email')"
+        required maxlength="150" pattern="^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$"
+        autocomplete="email">
+      @if (registerEmail.errors?.['required'] && (registerEmail.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Email address is required.</span>
+      } @else if (registerEmail.invalid && (registerEmail.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Enter a complete email address, such as name@example.com.</span>
+      }
+      @if (registrationFieldErrors['email']) {
+        <span class="login-error" role="alert">{{ registrationFieldErrors['email'] }}</span>
+      }
+      <label for="register-username">Username</label>
+      <input id="register-username" name="username" #registerUsername="ngModel"
+        [(ngModel)]="registrationForm.username" (ngModelChange)="clearRegistrationFieldError('username')"
+        required minlength="3" maxlength="50" autocomplete="username">
+      @if (registerUsername.errors?.['required'] && (registerUsername.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Username is required.</span>
+      } @else if (registerUsername.errors?.['minlength'] &&
+          (registerUsername.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Username must contain at least 3 characters.</span>
+      } @else if (registrationForm.username && !registrationForm.username.trim() &&
+          (registerUsername.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Username cannot contain only spaces.</span>
+      }
+      @if (registrationFieldErrors['username']) {
+        <span class="login-error" role="alert">{{ registrationFieldErrors['username'] }}</span>
+      }
+      <label for="register-password">Password</label>
+      <input id="register-password" name="password" #registerPassword="ngModel"
+        type="password" [(ngModel)]="registrationForm.password"
+        (ngModelChange)="clearRegistrationFieldError('password'); clearRegistrationFieldError('confirmpassword')"
+        required minlength="8"
+        autocomplete="new-password">
+      @if (registerPassword.errors?.['required'] && (registerPassword.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Password is required.</span>
+      } @else if (registerPassword.errors?.['minlength'] &&
+          (registerPassword.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Password must be at least 8 characters.</span>
+      } @else if (registrationForm.password &&
+          !isRegistrationPasswordValid(registrationForm.password) &&
+          (registerPassword.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Use at least 8 characters with uppercase, lowercase, a number, and a special character.</span>
+      }
+      @if (registrationFieldErrors['password']) {
+        <span class="login-error" role="alert">{{ registrationFieldErrors['password'] }}</span>
+      }
+      <label for="register-confirm">Confirm password</label>
+      <input id="register-confirm" name="confirmPassword" #registerConfirm="ngModel"
+        type="password" [(ngModel)]="registrationForm.confirmPassword"
+        (ngModelChange)="clearRegistrationFieldError('confirmpassword')"
+        required autocomplete="new-password">
+      @if (registerConfirm.invalid && (registerConfirm.touched || registrationSubmitted)) {
+        <span class="login-error" role="alert">Confirm password is required.</span>
+      } @else if (registrationForm.confirmPassword &&
+          registrationForm.confirmPassword !== registrationForm.password) {
+        <span class="login-error" role="alert">Passwords do not match.</span>
+      }
+      @if (registrationFieldErrors['confirmpassword']) {
+        <span class="login-error" role="alert">{{ registrationFieldErrors['confirmpassword'] }}</span>
+      }
+      @if (authError) { <p class="login-error" role="alert">{{ authError }}</p> }
+      @if (authMessage) { <p class="success-message" role="status">{{ authMessage }}</p> }
+      <button class="login-submit" type="submit"
+        [disabled]="authBusy || registrationNgForm.invalid || !isRegistrationValid()">
+        {{ authBusy ? 'Submitting...' : 'Submit registration request' }}
+      </button>
+    </form>
+    <button class="login-back" type="button" (click)="showSection('login')">← Back to sign in</button>
+  </section>
+  <aside class="login-aside">
+    <span class="login-aside-tag">SECURE ACCOUNT APPROVAL</span>
+    <h2>Every role.<br><em>Reviewed first.</em></h2>
+    <p>Administrator approval is required before a registration becomes an active EcoNexus account.</p>
+  </aside>
+</main>
+
+} @else if (selectedSection === 'bootstrap') {
+
+<main class="login-page">
+  <section class="login-card">
+    <a class="login-brand" (click)="showSection('home')" role="button" tabindex="0">
+      <span class="login-brand-mark">✦</span>
+      <span><strong>ECO<span>NEXUS</span></strong><small>FIRST ADMINISTRATOR SETUP</small></span>
+    </a>
+    <div class="login-heading">
+      <span class="login-eyebrow">ONE-TIME SECURE SETUP</span>
+      <h1>Bootstrap Administrator</h1>
+      <p>Enter the setup key configured securely on the backend. This endpoint is disabled after the first Administrator exists.</p>
+    </div>
+    <form class="login-form" (ngSubmit)="bootstrapAdministrator()">
+      <label for="setup-key">Setup key</label>
+      <input id="setup-key" name="setupKey" type="password" [(ngModel)]="setupKey" required autocomplete="off">
+      <label for="bootstrap-name">Full name</label>
+      <input id="bootstrap-name" name="fullName" [(ngModel)]="registrationForm.fullName" required>
+      <label for="bootstrap-employee">Employee ID</label>
+      <input id="bootstrap-employee" name="employeeId" [(ngModel)]="registrationForm.employeeId" required>
+      <label for="bootstrap-department">Department</label>
+      <input id="bootstrap-department" name="department" [(ngModel)]="registrationForm.department" required>
+      <label for="bootstrap-email">Email address</label>
+      <input id="bootstrap-email" name="email" type="email" [(ngModel)]="registrationForm.email" required>
+      <label for="bootstrap-username">Username</label>
+      <input id="bootstrap-username" name="username" [(ngModel)]="registrationForm.username" required>
+      <label for="bootstrap-password">Password</label>
+      <input id="bootstrap-password" name="password" type="password" [(ngModel)]="registrationForm.password" required minlength="8">
+      <label for="bootstrap-confirm">Confirm password</label>
+      <input id="bootstrap-confirm" name="confirmPassword" type="password" [(ngModel)]="registrationForm.confirmPassword" required minlength="8">
+      @if (authError) { <p class="login-error" role="alert">{{ authError }}</p> }
+      @if (authMessage) { <p class="success-message" role="status">{{ authMessage }}</p> }
+      <button class="login-submit" type="submit" [disabled]="authBusy">{{ authBusy ? 'Creating account...' : 'Create first Administrator' }}</button>
+    </form>
+    <button class="login-back" type="button" (click)="showSection('login')">← Back to sign in</button>
+  </section>
+  <aside class="login-aside">
+    <span class="login-aside-tag">SETUP SECRET NEVER STORED HERE</span>
+    <h2>One owner.<br><em>Secure start.</em></h2>
+    <p>The bootstrap key is sent only to the API for this one-time request and is not saved in browser storage.</p>
+  </aside>
+</main>
+
+} @else if (selectedSection === 'forgot-password') {
+
+<main class="login-page">
+  <section class="login-card">
+    <div class="login-heading">
+      <span class="login-eyebrow">ACCOUNT RECOVERY</span>
+      <h1>Forgot password?</h1>
+      <p>Enter the email address linked to your active account.</p>
+    </div>
+    <form class="login-form" (ngSubmit)="sendPasswordReset()">
+      <label for="forgot-email">Email address</label>
+      <input id="forgot-email" name="email" type="email" [(ngModel)]="loginEmail" required autocomplete="email">
+      @if (authError) { <p class="login-error" role="alert">{{ authError }}</p> }
+      @if (authMessage) { <p class="success-message" role="status">{{ authMessage }}</p> }
+      <button class="login-submit" type="submit" [disabled]="authBusy">{{ authBusy ? 'Sending...' : 'Send reset link' }}</button>
+    </form>
+    <button class="login-back" type="button" (click)="showSection('login')">← Back to sign in</button>
+  </section>
+  <aside class="login-aside">
+    <span class="login-aside-tag">SECURE PASSWORD RESET</span>
+    <h2>One-time link.<br><em>Limited lifetime.</em></h2>
+    <p>Reset links are unique, expire after 30 minutes and can only be used once.</p>
+  </aside>
+</main>
+
+} @else if (selectedSection === 'reset-password') {
+
+<main class="login-page">
+  <section class="login-card">
+    <div class="login-heading">
+      <span class="login-eyebrow">ACCOUNT RECOVERY</span>
+      <h1>Set a new password</h1>
+      <p>Choose a password with at least eight characters.</p>
+    </div>
+    <form class="login-form" (ngSubmit)="submitPasswordReset()">
+      <label for="reset-password">New password</label>
+      <input id="reset-password" name="password" type="password" [(ngModel)]="registrationForm.password" required minlength="8" autocomplete="new-password">
+      <label for="reset-confirm">Confirm password</label>
+      <input id="reset-confirm" name="confirmPassword" type="password" [(ngModel)]="registrationForm.confirmPassword" required minlength="8" autocomplete="new-password">
+      @if (authError) { <p class="login-error" role="alert">{{ authError }}</p> }
+      @if (authMessage) { <p class="success-message" role="status">{{ authMessage }}</p> }
+      <button class="login-submit" type="submit" [disabled]="authBusy || !resetToken">{{ authBusy ? 'Updating...' : 'Reset password' }}</button>
+    </form>
+    <button class="login-back" type="button" (click)="showSection('login')">← Back to sign in</button>
+  </section>
+  <aside class="login-aside">
+    <span class="login-aside-tag">PROTECTED ACCOUNT ACCESS</span>
+    <h2>Recovery<br><em>without compromise.</em></h2>
+    <p>This reset request is validated by the backend and cannot be reused after a successful password update.</p>
+  </aside>
+</main>
+
+} @else {
+
+<!-- =========================================================
+     MAIN APPLICATION
+========================================================= -->
+
+<div class="app-layout">
+
+  <!-- TOP NAVIGATION -->
+
+  <header class="product-header">
+
+    <div class="header-top-row">
+
+      <a
+        class="product-brand"
+        role="button"
+        tabindex="0"
+        (click)="showSection('dashboard')">
+
+        <span class="product-mark">✦</span>
+
+        <span class="product-name">
+          ECO<span>NEXUS</span>
+          <small>SMART CAMPUS PLATFORM</small>
+        </span>
+
+      </a>
+
+      <div class="header-tools">
+
+        <span class="system-status">
+          <i></i>
+          {{ getDashboardStatus() }}
+        </span>
+
+        <button class="profile-pill" type="button" (click)="logout()" title="Sign out">
+          <span class="profile-avatar">{{ currentUserRole === 'Administrator' ? 'A' : 'F' }}</span>
+          <span>{{ getCurrentUserName() }} · {{ currentUserRole }} · Sign out</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+
+      <button
+        type="button"
+        [class.active]="selectedSection === 'dashboard'"
+        (click)="showSection('dashboard')">
+        <span>⌂</span> Overview
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedSection === 'energy'"
+        (click)="showSection('energy')">
+        <span>ϟ</span> Energy
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedSection === 'lighting'"
+        (click)="showSection('lighting')">
+        <span>☼</span> Equipment
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedSection === 'rooms'"
+        (click)="showSection('rooms')">
+        <span>▦</span> Spaces
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedSection === 'maintenance'"
+        (click)="showSection('maintenance')">
+        <span>🔧</span> Maintenance
+      </button>
+
+      @if (isAdministrator()) {
+        <button
+          type="button"
+          [class.active]="selectedSection === 'users'"
+          (click)="showSection('users')">
+          <span>♙</span> Users
+        </button>
+      }
+
+      @if (isAdministrator()) {
+        <button
+          type="button"
+          [class.active]="selectedSection === 'departments'"
+          (click)="showSection('departments')">
+          <span>⌂</span> Departments
+        </button>
+      }
+
+      <button
+        type="button"
+        [class.active]="selectedSection === 'analytics'"
+        (click)="showSection('analytics')">
+        <span>⌁</span> Insights
+      </button>
+
+      <button
+        type="button"
+        [class.active]="selectedSection === 'alerts'"
+        (click)="showSection('alerts')">
+
+        <span>♧</span> Alerts
+
+        @if (getOpenAlertCount() > 0) {
+          <span class="nav-alert-count">
+            {{ getOpenAlertCount() }}
+          </span>
+        }
+
+      </button>
+
+      @if (isAdministrator()) {
+        <button
+          type="button"
+          [class.active]="selectedSection === 'settings'"
+          (click)="showSection('settings')">
+          <span>⚙</span> Settings
+        </button>
+      }
+
+    </nav>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main-content">
+
+    <div class="page-context">
+
+      <div>
+
+        <span class="context-kicker">
+          CAMPUS OPERATIONS /
+          <span>{{ getSectionTitle() | uppercase }}</span>
+        </span>
+
+        <span class="context-caption">
+          Campus Resource Utilization & Energy Optimization System
+        </span>
+
+      </div>
+
+      <span class="context-date">
+        EcoNexus • JSS Campus Workspace
+      </span>
+
+    </div>
+        <!-- =====================================================
+         1. DASHBOARD
+    ====================================================== -->
+
+    @if (selectedSection === 'dashboard') {
+
+      <section class="page-heading">
+
+        <div>
+
+          <span class="section-eyebrow">
+            CAMPUS INTELLIGENCE
+          </span>
+
+          <h1>{{ getDashboardHeading() }}</h1>
+
+          <p>
+            {{ getDashboardDescription() }}
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="loadRooms(); loadEquipment(); loadDepartments(); loadEnergyRecords(); loadEnergyOptimization()">
+
+          ↻ Refresh Overview
+
+        </button>
+
+      </section>
 
 
-<router-outlet />
+      <!-- DASHBOARD WELCOME -->
+
+      <section class="welcome dashboard-welcome">
+
+        <div>
+
+          <span class="analytics-label">
+            ECONEXUS CONTROL CENTER
+          </span>
+
+          <h2>Smarter Campus Operations</h2>
+
+          <p>
+            A centralized view of your campus infrastructure
+            and resource utilization.
+          </p>
+
+        </div>
+
+        <div class="welcome-decoration">✦</div>
+
+      </section>
+
+
+      <!-- KPI CARDS -->
+
+      <section class="cards">
+
+        <article class="card">
+
+          <div class="card-icon">⚡</div>
+
+          <h3>Energy Usage</h3>
+
+          <div class="value">
+            {{ energyUsage | number }} kWh
+          </div>
+
+          <small>
+            From saved meter readings for the selected period
+          </small>
+
+        </article>
+
+
+        <article class="card">
+
+          <div class="card-icon">💡</div>
+
+          <h3>Active Equipment</h3>
+
+          <div class="value">
+            {{ getActiveEquipmentCount() }}
+          </div>
+
+          <small>
+            Operational equipment switched ON
+          </small>
+
+        </article>
+
+
+        <button type="button" class="card space-filter-card" (click)="showSpaces('Occupied')">
+
+          <div class="card-icon">🏫</div>
+
+          <h3>Occupied Rooms</h3>
+
+          <div class="value">
+            {{ getOccupiedRoomCount() }}
+          </div>
+
+          <small>
+            {{ getTotalCurrentOccupancy() }} occupants currently in rooms
+          </small>
+
+        </button>
+
+
+        <button type="button" class="card space-filter-card" (click)="showSpaces('Available')">
+
+          <div class="card-icon">🌱</div>
+
+          <h3>Available Spaces</h3>
+
+          <div class="value">
+            {{ getAvailableRoomCount() }}
+          </div>
+
+          <small>
+            Click to view available room list
+          </small>
+
+        </button>
+
+      </section>
+
+
+      <!-- RESOURCE MONITORING -->
+
+      <section class="monitoring">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Campus Resource Monitoring</h2>
+
+            <p>
+              Live counts calculated from the latest room and equipment records returned by the APIs.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="resource">
+
+          <div class="resource-header">
+
+            <span>Room Occupancy</span>
+
+            <strong>
+              {{ getRoomOccupancyPercentage() }}%
+              <small>({{ getOccupiedRoomCount() }} of {{ rooms.length }} rooms)</small>
+            </strong>
+
+          </div>
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              [style.width.%]="getRoomOccupancyPercentage()">
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="resource">
+
+          <div class="resource-header">
+
+            <span>Equipment Active Rate</span>
+
+            <strong>
+              {{ getTotalEquipmentCount() > 0
+                ? (getActiveEquipmentCount() / getTotalEquipmentCount() * 100 | number:'1.0-0')
+                : 0 }}%
+              <small>({{ getActiveEquipmentCount() }} of {{ getTotalEquipmentCount() }} devices ON)</small>
+            </strong>
+
+          </div>
+
+          <div class="progress">
+
+            <div
+              class="progress-bar"
+              [style.width.%]="getTotalEquipmentCount() > 0
+                ? getActiveEquipmentCount() / getTotalEquipmentCount() * 100
+                : 0">
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="resource">
+
+          <div class="resource-header">
+
+            <span>Total Registered Room Capacity</span>
+
+            <strong>
+              {{ getTotalRoomCapacity() }}
+            </strong>
+
+          </div>
+
+          <p class="resource-caption">
+            Combined seating capacity of registered rooms.
+          </p>
+
+        </div>
+
+        @if (roomsLoading || equipmentLoading || departmentsLoading) {
+          <p class="dashboard-data-status loading-status">Updating campus data...</p>
+        }
+
+        @if (roomError || equipmentError || departmentError) {
+          <div class="dashboard-data-status error-status">
+            Some campus data could not be loaded. Check the API connection and use Refresh Overview.
+            @if (roomError) { <span>{{ roomError }}</span> }
+            @if (equipmentError) { <span>{{ equipmentError }}</span> }
+            @if (departmentError) { <span>{{ departmentError }}</span> }
+          </div>
+        }
+
+        @if (!roomsLoading && !equipmentLoading && !departmentsLoading && !roomError && !equipmentError && !departmentError) {
+          <p class="dashboard-data-status success-status">Campus database data loaded successfully.</p>
+        }
+
+      </section>
+
+
+      <!-- QUICK ACCESS -->
+
+      <section class="monitoring">
+
+        <h2>Quick Access</h2>
+
+        <p>
+          Navigate directly to important campus operations.
+        </p>
+
+        <div class="quick-action-grid">
+
+          <button
+            type="button"
+            class="quick-action"
+            (click)="showSection('energy')">
+
+            <span>⚡</span>
+            <strong>Energy Intelligence</strong>
+            <small>Consumption and cost overview</small>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="quick-action"
+            (click)="showSection('lighting')">
+
+            <span>💡</span>
+            <strong>Equipment Control</strong>
+            <small>Monitor and manage equipment</small>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="quick-action"
+            (click)="showSection('rooms')">
+
+            <span>🏢</span>
+            <strong>Space Management</strong>
+            <small>Manage campus rooms</small>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="quick-action"
+            (click)="showSection('analytics')">
+
+            <span>📊</span>
+            <strong>Performance Insights</strong>
+            <small>Explore reports and trends</small>
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- ALERT SUMMARY -->
+
+      <section class="monitoring">
+
+        <div class="section-header">
+
+          <div>
+            <h2>System Attention</h2>
+            <p>Review open campus alerts.</p>
+          </div>
+
+          <button
+            type="button"
+            class="secondary-btn"
+            (click)="showSection('alerts')">
+
+            View Alerts →
+
+          </button>
+
+        </div>
+
+        <div class="alert-summary-grid">
+
+          <div class="alert-summary-card">
+            <span>Open Alerts</span>
+            <strong>{{ getOpenAlertCount() }}</strong>
+          </div>
+
+          <div class="alert-summary-card">
+            <span>Critical Alerts</span>
+            <strong>{{ getCriticalAlertCount() }}</strong>
+          </div>
+
+          <div class="alert-summary-card">
+            <span>Resolved Alerts</span>
+            <strong>{{ getResolvedAlertCount() }}</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="monitoring">
+
+        <div class="section-header">
+          <div>
+            <h2>Energy Optimization</h2>
+            <p>Recommendations use live room occupancy and equipment records.</p>
+          </div>
+          <button type="button" class="secondary-btn"
+            (click)="loadEnergyOptimization()"
+            [disabled]="energyOptimizationLoading">
+            ↻ Refresh Recommendations
+          </button>
+        </div>
+
+        @if (energyOptimizationLoading) {
+          <p>Calculating energy recommendations...</p>
+        }
+
+        @if (energyOptimizationError) {
+          <p class="error-message">{{ energyOptimizationError }}</p>
+        }
+
+        @if (energyOptimizationSummary; as optimization) {
+          <div class="energy-calculator">
+            <div>
+              <span>Potential energy saved ({{ optimization.savedHours }} h)</span>
+              <strong>{{ optimization.totalEnergySavedKWh | number:'1.0-3' }} kWh</strong>
+            </div>
+            <div>
+              <span>Potential cost saved</span>
+              <strong>₹{{ optimization.totalCostSaved | number:'1.2-2' }}</strong>
+            </div>
+            <div>
+              <span>Tariff</span>
+              <strong>₹{{ optimization.electricityRatePerKWh | number:'1.2-2' }} / kWh</strong>
+            </div>
+          </div>
+
+          @if (optimization.recommendations.length > 0) {
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Recommendation</th>
+                    <th>Room</th>
+                    <th>Potential energy saved</th>
+                    <th>Potential cost saved</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of optimization.recommendations; track item.equipmentId) {
+                    <tr>
+                      <td>{{ item.recommendation }}</td>
+                      <td>{{ item.roomName }}</td>
+                      <td>{{ item.energySavedKWh | number:'1.0-3' }} kWh</td>
+                      <td>₹{{ item.costSaved | number:'1.2-2' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <p>No eligible switched-on equipment was found in unoccupied rooms.</p>
+          }
+
+          @if (optimization.highConsumptionRooms.length > 0) {
+            <h3>Unusually High Energy Consumption</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Room</th>
+                    <th>Last 24 hours</th>
+                    <th>Previous daily average</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (room of optimization.highConsumptionRooms; track room.roomId) {
+                    <tr>
+                      <td>{{ room.roomName }}</td>
+                      <td>{{ room.current24HourKWh | number:'1.0-2' }} kWh</td>
+                      <td>{{ room.baselineDailyAverageKWh | number:'1.0-2' }} kWh</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+
+      </section>
+
+    }
+
+
+
+
+    <!-- =====================================================
+         2. ENERGY MANAGEMENT
+    ====================================================== -->
+
+   @if (selectedSection === 'energy') {
+  <section class="page-heading">
+    <div>
+      <span class="section-eyebrow">ENERGY MANAGEMENT</span>
+      <h1>Energy Intelligence</h1>
+      <p>Monitor campus electricity consumption, costs and equipment load.</p>
+    </div>
+
+    <button class="secondary-btn" (click)="loadEnergyRecords(); loadEnergyOptimization()">
+      ↻ Refresh Data
+    </button>
+  </section>
+
+  <section class="welcome">
+    <div>
+      <span class="analytics-label">ENERGY PERFORMANCE CENTER</span>
+      <h2>Campus Energy Overview</h2>
+      <p>Energy metrics calculated from registered energy records.</p>
+    </div>
+  </section>
+
+  <section class="monitoring">
+    <label for="energyPeriod">Reporting Period</label>
+    <select id="energyPeriod"
+            [(ngModel)]="selectedEnergyPeriod"
+            (change)="changeEnergyPeriod()">
+      <option value="Daily">Today</option>
+      <option value="Weekly">Last 7 Days</option>
+      <option value="Monthly">Last 30 Days</option>
+    </select>
+
+    <span>{{ getFilteredEnergyRecords().length }} readings for selected period</span>
+    <label for="energySavedHours">Estimated switch-off hours</label>
+    <input id="energySavedHours" type="number" min="0.01" max="24" step="0.01"
+      [(ngModel)]="energyRecommendationHours">
+    <button type="button" class="secondary-btn"
+      (click)="loadEnergyOptimization()"
+      [disabled]="energyOptimizationLoading">
+      Calculate Potential Savings
+    </button>
+    @if (energyOptimizationLoading) {
+      <p>Calculating potential savings from registered equipment...</p>
+    }
+    @if (energyOptimizationError) {
+      <p class="error-message" role="alert">{{ energyOptimizationError }}</p>
+    }
+    @if (energyOptimizationSummary; as savings) {
+      <p>Estimates use operational, switched-on lighting, fan and AC equipment in unoccupied rooms. Recorded energy readings are not used to calculate savings.</p>
+      <div class="energy-calculator">
+        <div>
+          <span>Estimated Energy Savings</span>
+          <strong>{{ savings.totalEnergySavedKWh | number:'1.0-3' }} kWh</strong>
+        </div>
+        <div>
+          <span>Estimated Cost Savings</span>
+          <strong>₹{{ savings.totalCostSaved | number:'1.2-2' }}</strong>
+        </div>
+        <div>
+          <span>Estimated Switch-Off Hours</span>
+          <strong>{{ savings.savedHours | number:'1.0-2' }} h</strong>
+        </div>
+      </div>
+      @if (savings.recommendations.length === 0) {
+        <p>No eligible switched-on equipment was found in an unoccupied room; estimated savings are zero.</p>
+      }
+    }
+  </section>
+
+  <section class="cards">
+    <article class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Energy Consumption</h3>
+      <div class="value">{{ energyUsage | number:'1.0-2' }} kWh</div>
+      <small>Total for selected period</small>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">📈</div>
+      <h3>Peak Usage</h3>
+      <div class="value">{{ peakUsage | number:'1.0-2' }} kWh</div>
+      <small>Highest individual reading</small>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">₹</div>
+      <h3>Recorded Cost</h3>
+      <div class="value">₹{{ estimatedCost | number:'1.0-2' }}</div>
+      <small>Cost from database records</small>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🔌</div>
+      <h3>Equipment Load</h3>
+      <div class="value">{{ getLightingLoad() | number }} W</div>
+      <small>Calculated from switched-on equipment</small>
+    </article>
+  </section>
+
+  <!-- ADD ENERGY READING -->
+
+  <section class="monitoring energy-entry-panel">
+    <div class="section-header">
+      <div>
+        <h2>＋ Add Energy Reading</h2>
+        <p>Record a meter reading for a registered campus room.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="saveEnergyRecord()">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="energyRoom">Campus Room</label>
+          <select
+            id="energyRoom"
+            name="energyRoom"
+            [(ngModel)]="newEnergyRecord.roomId"
+            required>
+            <option [ngValue]="0">Select a room</option>
+            @for (room of rooms; track room.roomId) {
+              <option [ngValue]="room.roomId">
+                {{ room.roomName }} (ID: {{ room.roomId }})
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="energyUnits">Energy Consumed (kWh)</label>
+          <input
+            id="energyUnits"
+            name="energyUnits"
+            type="number"
+            min="0.01"
+            step="0.01"
+            [(ngModel)]="newEnergyRecord.energyConsumedKWh"
+            (input)="calculateEnergyCost()"
+            placeholder="Enter meter reading"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="energyRecordedAt">Reading Date and Time</label>
+          <input
+            id="energyRecordedAt"
+            name="energyRecordedAt"
+            type="datetime-local"
+            [(ngModel)]="newEnergyRecord.recordedAt"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Calculated Cost</label>
+          <div class="energy-cost-preview">
+            ₹{{ newEnergyRecord.cost | number:'1.2-2' }}
+            <small>Tariff: ₹{{ electricityRate }} per kWh</small>
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        type="submit"
+        class="primary-btn"
+        [disabled]="energySaving">
+        {{ energySaving ? 'Saving Reading...' : 'Save Energy Reading' }}
+      </button>
+
+      @if (energySaveMessage) {
+        <p class="success-message">{{ energySaveMessage }}</p>
+      }
+
+      @if (energySaveError) {
+        <p class="error-message">{{ energySaveError }}</p>
+      }
+    </form>
+  </section>
+
+  @if (energyRecordsLoading) {
+    <div class="empty-state">Loading energy records...</div>
+  }
+
+  @if (energyRecordsError) {
+    <div class="error-message">{{ energyRecordsError }}</div>
+  }
+
+  @if (!energyRecordsLoading && !energyRecordsError && energyRecords.length === 0) {
+    <div class="empty-state">
+      <h3>No energy records available</h3>
+      <p>Add energy readings to the database to display consumption trends.</p>
+    </div>
+  }
+
+  @if (energyRecords.length > 0) {
+    <section class="monitoring">
+      <h2>Energy Consumption Trends</h2>
+      <p>Recorded energy consumption for the selected period.</p>
+      <div class="chart-container">
+        <canvas #energyChart></canvas>
+      </div>
+    </section>
+
+    <section class="monitoring">
+      <h2>Energy Cost Overview</h2>
+      <div class="energy-calculator">
+        <div>
+          <span>Total consumption</span>
+          <strong>{{ energyUsage | number:'1.0-2' }} kWh</strong>
+        </div>
+        <div>
+          <span>Electricity tariff</span>
+          <strong>₹{{ electricityRate }} / kWh</strong>
+        </div>
+        <div>
+          <span>Recorded expenditure</span>
+          <strong>₹{{ estimatedCost | number:'1.0-2' }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT ENERGY READINGS -->
+
+    <section class="monitoring">
+      <div class="section-header">
+        <div>
+          <h2>Recent Energy Readings</h2>
+          <p>Saved readings for the selected reporting period.</p>
+        </div>
+        <span class="filter-count">
+          {{ getFilteredEnergyRecords().length }} records
+        </span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Room</th>
+              <th>Energy Consumed</th>
+              <th>Recorded Cost</th>
+              <th>Date and Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (record of getFilteredEnergyRecords(); track $index) {
+              <tr>
+                <td>{{ getEquipmentRoomName(record.roomId) }}</td>
+                <td>{{ record.energyConsumedKWh | number:'1.0-2' }} kWh</td>
+                <td>₹{{ record.cost | number:'1.2-2' }}</td>
+                <td>{{ record.recordedAt | date:'medium' }}</td>
+              </tr>
+            }
+
+            @if (getFilteredEnergyRecords().length === 0) {
+              <tr>
+                <td colspan="4">No readings found for this period.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+}
+
+@if (selectedSection === 'users' && isAdministrator()) {
+  <section class="page-heading">
+    <div>
+      <span class="section-eyebrow">IDENTITY & ACCESS</span>
+      <h1>User Management</h1>
+      <p>Review registrations, manage active accounts and transfer administrator ownership.</p>
+    </div>
+    <button type="button" class="secondary-btn" (click)="loadRegistrationRequests(); loadUsers()">↻ Refresh</button>
+  </section>
+
+  @if (userManagementError) { <p class="error-message" role="alert">{{ userManagementError }}</p> }
+  @if (userManagementMessage) { <p class="success-message" role="status">{{ userManagementMessage }}</p> }
+
+  <section class="monitoring">
+    <h2>Pending Registration Requests</h2>
+    @if (registrationRequests.length === 0) {
+      <p class="empty-state">No pending registrations.</p>
+    } @else {
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Requested role</th><th>Employee ID</th><th>Email</th><th>Requested</th><th>Actions</th></tr></thead>
+          <tbody>
+            @for (request of registrationRequests; track request.registrationRequestId) {
+              <tr>
+                <td>{{ request.fullName }}<small>{{ request.username }} · {{ request.department }}</small></td>
+                <td>{{ request.requestedRole }}</td>
+                <td>{{ request.employeeId }}</td>
+                <td>{{ request.email }}</td>
+                <td>{{ request.requestedAt | date:'mediumDate' }}</td>
+                <td class="user-actions">
+                  <button type="button" class="primary-btn" (click)="reviewRegistration(request, true)">Approve & activate</button>
+                  <button type="button" class="danger-btn" (click)="reviewRegistration(request, false)">Reject</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <section class="monitoring">
+    <h2>Accounts</h2>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Ownership</th><th>Action</th></tr></thead>
+        <tbody>
+          @for (user of managedUsers; track user.appUserId) {
+            <tr>
+              <td>{{ user.fullName }}<small>{{ user.email }}</small></td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.role }}</td>
+              <td>{{ user.isActive ? 'Active' : 'Inactive' }}</td>
+              <td>{{ user.isPrimaryAdministrator ? 'Primary Administrator' : '—' }}</td>
+              <td>
+                @if (!user.isPrimaryAdministrator || user.isActive) {
+                  <button type="button" class="secondary-btn" (click)="toggleAccount(user)">{{ user.isActive ? 'Deactivate' : 'Activate' }}</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (isPrimaryAdministrator()) {
+    <section class="monitoring">
+      <h2>Transfer Administrator Ownership</h2>
+      <p>Choose an active Administrator. The current session will end after ownership is transferred.</p>
+      <div class="form-actions">
+        <select name="newOwnerId" [(ngModel)]="newOwnerId">
+          <option [ngValue]="0">Select an Administrator</option>
+          @for (user of managedUsers; track user.appUserId) {
+            @if (user.role === 'Administrator' && user.isActive && !user.isPrimaryAdministrator) {
+              <option [ngValue]="user.appUserId">{{ user.fullName }} ({{ user.username }})</option>
+            }
+          }
+        </select>
+        <button type="button" class="danger-btn" [disabled]="!newOwnerId" (click)="transferOwnership()">Transfer ownership</button>
+      </div>
+    </section>
+  }
+}
+
+
+    <!-- =====================================================
+         3. EQUIPMENT MANAGEMENT
+    ====================================================== -->
+
+    @if (selectedSection === 'lighting') {
+
+      <section class="page-heading">
+        <div>
+          <span class="section-eyebrow">CAMPUS INFRASTRUCTURE</span>
+          <h1>Equipment Management</h1>
+          <p>Monitor operational equipment and manage registered campus devices.</p>
+        </div>
+
+        <button type="button" class="secondary-btn"
+          (click)="loadEquipment(); loadRooms()">
+          ↻ Refresh Equipment
+        </button>
+      </section>
+
+      <section class="cards">
+
+        <article class="card">
+          <div class="card-icon">🔌</div>
+          <h3>Total Equipment</h3>
+          <div class="value">{{ getTotalEquipmentCount() }}</div>
+          <small>Registered equipment records</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🟢</div>
+          <h3>Active Equipment</h3>
+          <div class="value">{{ getActiveEquipmentCount() }}</div>
+          <small>Operational and switched ON</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">⚪</div>
+          <h3>Inactive Equipment</h3>
+          <div class="value">{{ getInactiveEquipmentCount() }}</div>
+          <small>Operational and switched OFF</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">⚠️</div>
+          <h3>Needs Maintenance</h3>
+          <div class="value">{{ getNonOperationalEquipmentCount() }}</div>
+          <small>Non-operational equipment</small>
+        </article>
+
+      </section>
+
+      @if (isAdministrator()) {
+        <section class="monitoring">
+          <div class="section-header">
+            <div>
+              <h2>{{ editingEquipmentId === null ? 'Add Equipment Record' : 'Edit Equipment Record' }}</h2>
+              <p>Register equipment in its actual campus room with quantity, category and rated power.</p>
+            </div>
+          </div>
+          <form (ngSubmit)="saveEquipment()">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="equipment-name">Equipment name</label>
+                <input id="equipment-name" name="equipmentName"
+                  [(ngModel)]="equipmentForm.equipmentName" maxlength="100" required>
+              </div>
+              <div class="form-group">
+                <label for="equipment-category">Category</label>
+                <select id="equipment-category" name="equipmentType"
+                  [(ngModel)]="equipmentForm.equipmentType" required>
+                  @for (category of equipmentCategories; track category) {
+                    <option [value]="category">{{ category }}</option>
+                  }
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="equipment-quantity">Quantity</label>
+                <input id="equipment-quantity" name="quantity" type="number"
+                  min="1" max="1000" [(ngModel)]="equipmentForm.quantity" required>
+              </div>
+              <div class="form-group">
+                <label for="equipment-power">Power rating (watts per item)</label>
+                <input id="equipment-power" name="powerRatingWatts" type="number"
+                  min="0.1" max="100000" step="0.1"
+                  [(ngModel)]="equipmentForm.powerRatingWatts" required>
+              </div>
+              <div class="form-group">
+                <label for="equipment-room">Assigned room</label>
+                <select id="equipment-room" name="roomId"
+                  [(ngModel)]="equipmentForm.roomId" required>
+                  <option [ngValue]="0">Select a room</option>
+                  @for (room of rooms; track room.roomId) {
+                    <option [ngValue]="room.roomId">{{ room.roomName }} · {{ room.buildingName }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+            @if (rooms.length === 0) {
+              <p class="error-message">Add a room before registering equipment.</p>
+            }
+            <div class="form-actions">
+              <button type="submit" class="primary-btn"
+                [disabled]="rooms.length === 0">
+                {{ editingEquipmentId === null ? 'Add equipment' : 'Save equipment changes' }}
+              </button>
+              @if (editingEquipmentId !== null) {
+                <button type="button" class="secondary-btn"
+                  (click)="cancelEquipmentEdit()">
+                  Cancel edit
+                </button>
+              }
+            </div>
+          </form>
+        </section>
+      }
+
+      <section class="monitoring">
+
+        <div class="section-header">
+          <div>
+            <h2>Intelligent Equipment Optimization</h2>
+            <p>Switch OFF eligible lighting equipment in rooms marked unoccupied.</p>
+          </div>
+
+          <button type="button" class="update-btn"
+            [disabled]="equipmentLoading || equipment.length === 0"
+            (click)="optimizeLighting()">
+            ✦ Optimize Lighting
+          </button>
+        </div>
+
+        @if (equipmentError) {
+          <p class="error-message">{{ equipmentError }}</p>
+        }
+
+        @if (equipmentMessage) {
+          <p class="success-message">{{ equipmentMessage }}</p>
+        }
+
+        <div class="filter-toolbar">
+
+          <label class="filter-search">
+            <span>⌕</span>
+            <input type="search"
+              placeholder="Search equipment, type or room..."
+              [(ngModel)]="equipmentSearch">
+          </label>
+
+          <select [(ngModel)]="equipmentStatusFilter">
+            <option value="All">All equipment</option>
+            <option value="ON">Switched ON</option>
+            <option value="OFF">Switched OFF</option>
+            <option value="Faulty">Needs maintenance</option>
+          </select>
+
+          <span class="filter-count">
+            {{ filteredEquipment.length }} of {{ equipment.length }} records
+          </span>
+
+        </div>
+
+        @if (equipmentLoading) {
+          <p>Loading equipment records...</p>
+        }
+
+        @if (!equipmentLoading && equipment.length > 0) {
+
+          <!-- EQUIPMENT TABLE -->
+
+          <div class="table-responsive">
+
+            <table class="data-table equipment-table">
+
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Equipment</th>
+                  <th>Type</th>
+                  <th>Room</th>
+                  <th>Quantity</th>
+                  <th>Power Rating</th>
+                  <th>Operational</th>
+                  <th>Power Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (item of filteredEquipment; track item.equipmentId) {
+
+                  <tr>
+
+                    <td>#{{ item.equipmentId }}</td>
+
+                    <td>
+                      <div class="table-primary">
+                        <span class="table-icon">🔌</span>
+                        <strong>{{ item.equipmentName }}</strong>
+                      </div>
+                    </td>
+
+                    <td>{{ item.equipmentType }}</td>
+
+                    <td>{{ getEquipmentRoomName(item.roomId) }}</td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td>{{ item.powerRatingWatts }} W</td>
+
+                    <td>
+                      <span class="status"
+                        [class.empty]="item.isOperational"
+                        [class.occupied]="!item.isOperational">
+                        {{ item.isOperational ? 'Operational' : 'Faulty' }}
+                      </span>
+                    </td>
+
+                    <td>
+                      <span class="status"
+                        [class.light-on]="item.isSwitchedOn"
+                        [class.light-off]="!item.isSwitchedOn">
+                        {{ item.isSwitchedOn ? 'ON' : 'OFF' }}
+                      </span>
+                    </td>
+
+                    <td>
+                      @if (isAdministrator()) {
+                        <button type="button"
+                          class="secondary-btn"
+                          [disabled]="item.hasActiveMaintenanceReport"
+                          [attr.title]="item.hasActiveMaintenanceReport
+                            ? 'Equipment under active maintenance cannot be edited or reassigned.'
+                            : 'Edit equipment details and room assignment.'"
+                          (click)="editEquipment(item)">
+                          Edit
+                        </button>
+                      }
+                      <button type="button"
+                        class="update-btn"
+                        [disabled]="!item.isOperational"
+                        (click)="toggleEquipment(item)">
+                        {{ item.isSwitchedOn ? 'Turn OFF' : 'Turn ON' }}
+                      </button>
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        }
+
+        @if (!equipmentLoading && filteredEquipment.length === 0) {
+          <div class="empty-state compact-empty">
+            <span>⌕</span>
+            <h3>No matching equipment</h3>
+            <p>Try another search term or change the status filter.</p>
+          </div>
+        }
+
+      </section>
+
+    }
+        <!-- =====================================================
+         4. CAMPUS SPACE MANAGEMENT
+    ====================================================== -->
+
+    @if (selectedSection === 'rooms') {
+
+      <section class="page-heading">
+
+        <div>
+          <span class="section-eyebrow">CAMPUS INFRASTRUCTURE</span>
+          <h1>Campus Space Management</h1>
+          <p>Manage classrooms, laboratories, seminar halls and other campus facilities.</p>
+        </div>
+
+        <button type="button" class="secondary-btn"
+          (click)="loadRooms()">
+          ↻ Refresh Spaces
+        </button>
+
+      </section>
+
+
+      <!-- SPACE SUMMARY -->
+
+      <section class="cards space-summary-grid">
+
+        <button type="button" class="card space-filter-card"
+          [class.selected]="roomStatusFilter === 'All'"
+          (click)="setRoomStatusFilter('All')">
+          <div class="card-icon">🏫</div>
+          <h3>Total Spaces</h3>
+          <div class="value">{{ rooms.length }}</div>
+          <small>Registered campus spaces</small>
+        </button>
+
+        <button type="button" class="card space-filter-card"
+          [class.selected]="roomStatusFilter === 'Occupied'"
+          (click)="setRoomStatusFilter('Occupied')">
+          <div class="card-icon">🟢</div>
+          <h3>Occupied Spaces</h3>
+          <div class="value">{{ getOccupiedRoomCount() }}</div>
+          <small>{{ getTotalCurrentOccupancy() }} occupants across these rooms</small>
+        </button>
+
+        <button type="button" class="card space-filter-card"
+          [class.selected]="roomStatusFilter === 'Available'"
+          (click)="setRoomStatusFilter('Available')">
+          <div class="card-icon">⚪</div>
+          <h3>Available Spaces</h3>
+          <div class="value">{{ getAvailableRoomCount() }}</div>
+          <small>Click to list available spaces</small>
+        </button>
+
+        <article class="card">
+          <div class="card-icon">👥</div>
+          <h3>Total Capacity</h3>
+          <div class="value">{{ getTotalRoomCapacity() }}</div>
+          <small>Combined seating capacity</small>
+        </article>
+
+      </section>
+
+
+      <!-- ADD NEW SPACE: ADMINISTRATOR ONLY -->
+
+      @if (isAdministrator()) {
+      <section class="monitoring">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Register New Campus Space</h2>
+            <p>Add a classroom, laboratory or other facility to the campus database.</p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Space Name</label>
+            <input
+              type="text"
+              [(ngModel)]="roomForm.roomName"
+              placeholder="Example: CSE Classroom 201">
+          </div>
+
+          <div class="form-group">
+            <label>Space Type</label>
+            <select [(ngModel)]="roomForm.roomType">
+              <option value="Classroom">Classroom</option>
+              <option value="Computer Lab">Computer Lab</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Seminar Hall">Seminar Hall</option>
+              <option value="Library">Library</option>
+              <option value="Conference Room">Conference Room</option>
+              <option value="Office">Office</option>
+              <option value="Auditorium">Auditorium</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Capacity</label>
+            <input
+              type="number"
+              min="1"
+              [(ngModel)]="roomForm.capacity"
+              placeholder="Enter capacity">
+          </div>
+
+          <div class="form-group">
+            <label>Building ID</label>
+            <input
+              type="number"
+              min="1"
+              [(ngModel)]="roomForm.buildingId"
+              placeholder="Enter building ID">
+          </div>
+
+          <div class="form-group">
+            <label>Department</label>
+            <select [(ngModel)]="roomForm.departmentId" required>
+              <option [ngValue]="0">Select a department</option>
+              @for (department of departments; track department.departmentId) {
+                <option [ngValue]="department.departmentId">
+                  {{ department.departmentName }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Current Occupancy</label>
+            <input type="number" min="0" [max]="roomForm.capacity"
+              [(ngModel)]="roomForm.currentOccupancy"
+              placeholder="Total number of people currently in the room">
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="update-btn"
+            (click)="saveRoom()">
+            + Add Space
+          </button>
+
+        </div>
+
+        @if (roomMessage) {
+          <p class="success-message">{{ roomMessage }}</p>
+        }
+
+        @if (roomError) {
+          <p class="error-message">{{ roomError }}</p>
+        }
+
+      </section>
+      }
+
+
+      <!-- CAMPUS SPACE DIRECTORY -->
+
+      <section class="monitoring">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Campus Space Directory</h2>
+            <p>All classrooms and facilities registered in the campus database.</p>
+          </div>
+
+          <span class="analytics-badge">
+            {{ rooms.length }} REGISTERED SPACES
+          </span>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="filter-toolbar">
+
+          <label class="filter-search">
+            <span>⌕</span>
+
+            <input
+              type="search"
+              placeholder="Search room, type, building or department..."
+              [(ngModel)]="roomSearch">
+          </label>
+
+          <select [(ngModel)]="roomStatusFilter">
+            <option value="All">All spaces</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Available">Available</option>
+          </select>
+
+          <span class="filter-count">
+            {{ filteredRooms.length }} of {{ rooms.length }} records
+          </span>
+
+        </div>
+
+
+        @if (roomsLoading) {
+          <p>Loading campus spaces...</p>
+        }
+
+        @if (roomError) {
+          <p class="error-message">{{ roomError }}</p>
+        }
+
+
+        @if (!roomsLoading && rooms.length > 0) {
+
+          <div class="room-directory-grid">
+
+            @for (room of filteredRooms; track room.roomId) {
+
+              <article class="card department-card room-directory-card" [class.room-editing-card]="editingRoomId === room.roomId">
+
+                <!-- INLINE EDIT MODE: the selected room is edited inside this card -->
+
+                @if (editingRoomId === room.roomId) {
+
+                  <div class="equipment-card-header">
+
+                    <span class="card-icon">✏️</span>
+
+                    <span class="status occupied">
+                      EDITING
+                    </span>
+
+                  </div>
+
+                  <h3>Edit {{ room.roomName }}</h3>
+
+
+                  <div class="inline-edit-form">
+
+                    <div class="form-group">
+                      <label>Room Name</label>
+
+                      <input
+                        type="text"
+                        [(ngModel)]="roomForm.roomName">
+                    </div>
+
+
+                    <div class="form-group">
+                      <label>Room Type</label>
+
+                      <select [(ngModel)]="roomForm.roomType">
+
+                        <option value="Classroom">Classroom</option>
+                        <option value="Computer Lab">Computer Lab</option>
+                        <option value="Laboratory">Laboratory</option>
+                        <option value="Seminar Hall">Seminar Hall</option>
+                        <option value="Library">Library</option>
+                        <option value="Conference Room">Conference Room</option>
+                        <option value="Office">Office</option>
+                        <option value="Auditorium">Auditorium</option>
+
+                      </select>
+                    </div>
+
+
+                    <div class="form-group">
+                      <label>Capacity</label>
+
+                      <input
+                        type="number"
+                        min="1"
+                        [(ngModel)]="roomForm.capacity">
+                    </div>
+
+
+                    <div class="form-group">
+                      <label>Building ID</label>
+
+                      <input
+                        type="number"
+                        min="1"
+                        [(ngModel)]="roomForm.buildingId">
+                    </div>
+
+                    <div class="form-group">
+                      <label>Department</label>
+
+                      <select [(ngModel)]="roomForm.departmentId" required>
+                        <option [ngValue]="0">Select a department</option>
+                        @for (department of departments; track department.departmentId) {
+                          <option [ngValue]="department.departmentId">
+                            {{ department.departmentName }}
+                          </option>
+                        }
+                      </select>
+                    </div>
+
+
+                    <div class="form-group">
+                      <label>Current Occupancy</label>
+                      <input type="number" min="0" [max]="roomForm.capacity"
+                        [(ngModel)]="roomForm.currentOccupancy">
+                    </div>
+
+                  </div>
+
+
+                  <!-- SAVE AND CANCEL INSIDE THE SAME CARD -->
+
+                  <div class="form-actions">
+
+                    <button
+                      type="button"
+                      class="update-btn"
+                      (click)="saveRoom()">
+
+                      ✓ Save Changes
+
+                    </button>
+
+                    <button
+                      type="button"
+                      class="secondary-btn"
+                      (click)="resetRoomForm()">
+
+                      Cancel
+
+                    </button>
+
+                  </div>
+
+                }
+
+
+                <!-- NORMAL ROOM DISPLAY -->
+
+                @else {
+
+                  <div class="equipment-card-header">
+
+                    <span class="card-icon">🏫</span>
+
+                    <span
+                      class="status"
+                      [class.occupied]="isRoomOccupied(room)"
+                      [class.empty]="!isRoomOccupied(room)">
+
+                      {{ isRoomOccupied(room) ? 'Occupied' : 'Available' }}
+
+                    </span>
+
+                  </div>
+
+
+                  <h3>{{ room.roomName }}</h3>
+
+                  <p>
+                    <strong>Room ID:</strong>
+                    {{ room.roomId }}
+                  </p>
+
+                  <p>
+                    <strong>Type:</strong>
+                    {{ room.roomType }}
+                  </p>
+
+                  <p>
+                    <strong>Capacity:</strong>
+                    {{ room.capacity }}
+                  </p>
+
+                  <p>
+                    <strong>Current occupancy:</strong>
+                    {{ getRoomOccupancy(room) }} / {{ room.capacity }}
+                  </p>
+
+                  <p>
+                    <strong>Recorded occupant details:</strong>
+                    {{ room.recordedOccupantCount ?? 0 }}
+                    · {{ room.unrecordedOccupancy ?? 0 }} still need details
+                  </p>
+
+                  <div class="room-occupancy-control">
+                    <label for="occupancy-{{ room.roomId }}">Update occupancy</label>
+                    <input id="occupancy-{{ room.roomId }}"
+                      name="occupancy-{{ room.roomId }}"
+                      type="number" min="0" [max]="room.capacity"
+                      [(ngModel)]="occupancyUpdates[room.roomId]">
+                    <button type="button" class="secondary-btn"
+                      (click)="updateRoomOccupancy(room)">Save count</button>
+                  </div>
+
+                  <button type="button" class="secondary-btn"
+                    (click)="selectedOccupantRoomId === room.roomId ? closeRoomOccupants() : manageRoomOccupants(room)">
+                    {{ selectedOccupantRoomId === room.roomId ? 'Close occupant list' : 'Manage occupant details' }}
+                  </button>
+
+                  @if (selectedOccupantRoomId === room.roomId) {
+                    <div class="reallocation-panel">
+                      <h4>Occupants in {{ room.roomName }}</h4>
+
+                      @if (occupantLoading) {
+                        <p>Loading occupant details...</p>
+                      }
+
+                      @if (occupantError) {
+                        <p class="error-message">{{ occupantError }}</p>
+                      }
+
+                      @if (occupantMessage) {
+                        <p class="success-message">{{ occupantMessage }}</p>
+                      }
+
+                      @if (occupantRoster; as roster) {
+                        <p>
+                          Recorded: {{ roster.recordedOccupantCount }} /
+                          {{ roster.currentOccupancy }} occupants.
+                        </p>
+
+                        @if (roster.unrecordedOccupancy > 0) {
+                          <p>
+                            {{ roster.unrecordedOccupancy }} existing occupant(s)
+                            do not have details recorded yet. Enter each person;
+                            those entries will document the current count without
+                            increasing it.
+                          </p>
+                        }
+
+                        @if (roster.occupants.length > 0) {
+                          <div class="table-responsive">
+                            <table class="data-table">
+                              <thead>
+                                <tr>
+                                  <th>Name</th>
+                                  <th>Campus ID</th>
+                                  <th>Department</th>
+                                  <th>Action</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                @for (occupant of roster.occupants; track occupant.roomOccupantId) {
+                                  <tr>
+                                    <td>{{ occupant.fullName }}</td>
+                                    <td>{{ occupant.campusId }}</td>
+                                    <td>{{ occupant.department }}</td>
+                                    <td>
+                                      <button type="button" class="danger-btn"
+                                        (click)="markOccupantDeparted(room, occupant)">
+                                        Mark departed
+                                      </button>
+                                    </td>
+                                  </tr>
+                                }
+                              </tbody>
+                            </table>
+                          </div>
+                        } @else {
+                          <p>No occupant details are recorded for this room yet.</p>
+                        }
+                      }
+
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="occupant-name-{{ room.roomId }}">Full name</label>
+                          <input id="occupant-name-{{ room.roomId }}"
+                            name="occupant-name-{{ room.roomId }}"
+                            [(ngModel)]="occupantForm.fullName"
+                            maxlength="100">
+                        </div>
+                        <div class="form-group">
+                          <label for="occupant-campus-id-{{ room.roomId }}">Campus ID</label>
+                          <input id="occupant-campus-id-{{ room.roomId }}"
+                            name="occupant-campus-id-{{ room.roomId }}"
+                            [(ngModel)]="occupantForm.campusId"
+                            maxlength="50">
+                        </div>
+                        <div class="form-group">
+                          <label for="occupant-department-{{ room.roomId }}">Department</label>
+                          <input id="occupant-department-{{ room.roomId }}"
+                            name="occupant-department-{{ room.roomId }}"
+                            [(ngModel)]="occupantForm.department"
+                            maxlength="100">
+                        </div>
+                      </div>
+                      <button type="button" class="primary-btn"
+                        [disabled]="occupantSaving"
+                        (click)="saveRoomOccupant(room)">
+                        {{ occupantSaving ? 'Saving occupant...' : 'Record occupant' }}
+                      </button>
+                    </div>
+                  }
+
+                  @if (isRoomOccupied(room)) {
+                    <button type="button" class="secondary-btn"
+                      (click)="loadReallocationOptions(room)">
+                      Suggest alternative rooms
+                    </button>
+                  }
+
+                  @if (selectedReallocationRoomId === room.roomId) {
+                    <div class="reallocation-panel">
+                      <p>Suggestions fit all {{ getRoomOccupancy(room) }} current occupants. No one moves until an Administrator approves.</p>
+                      @if ((room.unrecordedOccupancy ?? 0) > 0) {
+                        <p>Suggestions include {{ room.unrecordedOccupancy }} occupant(s) without recorded details.</p>
+                      }
+                      @if (reallocationLoading) { <p>Finding suitable rooms...</p> }
+                      @if (reallocationOptions.length === 0 && !reallocationLoading) {
+                        <p>No alternative room currently has enough capacity.</p>
+                      }
+                      @if (reallocationOptions.length > 0) {
+                        <label for="reallocation-target-{{ room.roomId }}">Suggested destination</label>
+                        <select id="reallocation-target-{{ room.roomId }}"
+                          name="reallocation-target-{{ room.roomId }}"
+                          [(ngModel)]="reallocationTargetRoomId">
+                          <option [ngValue]="0">Select a room</option>
+                          @for (option of reallocationOptions; track option.roomId) {
+                            <option [ngValue]="option.roomId">
+                              {{ option.roomName }} · {{ option.roomType }} · {{ option.currentOccupancy }}/{{ option.capacity }} occupied
+                            </option>
+                          }
+                        </select>
+                        <label for="reallocation-reason-{{ room.roomId }}">Reason for reallocation</label>
+                        <textarea id="reallocation-reason-{{ room.roomId }}"
+                          name="reallocation-reason-{{ room.roomId }}"
+                          [(ngModel)]="reallocationReason"
+                          maxlength="1000" required></textarea>
+                        <button type="button" class="primary-btn"
+                          (click)="submitReallocationRequest()">
+                          Submit approval request
+                        </button>
+                      }
+                    </div>
+                  }
+
+                  <p>
+                    <strong>Building:</strong>
+                    {{ room.buildingName || ('Building ' + room.buildingId) }}
+                  </p>
+
+                  <p>
+                    <strong>Department:</strong>
+                    {{ room.departmentName || 'Not specified' }}
+                  </p>
+
+
+                  @if (isAdministrator()) {
+                    <div class="form-actions">
+                      <button type="button" class="update-btn" (click)="editRoom(room)">✏️ Edit</button>
+                      <button type="button" class="danger-btn" (click)="deleteRoom(room.roomId)">Delete</button>
+                    </div>
+                  } @else {
+                    <span class="role-context">VIEW ONLY · FACILITY MANAGER</span>
+                  }
+
+                }
+
+              </article>
+
+            }
+
+          </div>
+
+        }
+
+
+        @if (!roomsLoading && rooms.length > 0 && filteredRooms.length === 0) {
+
+          <div class="empty-state compact-empty">
+            <span>⌕</span>
+            <h3>No matching spaces</h3>
+            <p>Try another search term or change the occupancy filter.</p>
+          </div>
+
+        }
+
+
+        @if (!roomsLoading && rooms.length === 0) {
+
+          <div class="empty-state">
+            <span>🏢</span>
+            <h3>No Campus Spaces Registered</h3>
+            <p>Add your first campus space using the form above.</p>
+          </div>
+
+        }
+
+      </section>
+
+      @if (isAdministrator()) {
+        <section class="monitoring">
+          <div class="section-header">
+            <div>
+              <h2>Room Reallocation Requests</h2>
+              <p>Approving a request transfers the recorded occupant count; pending requests never move anyone.</p>
+            </div>
+            <button type="button" class="secondary-btn" (click)="loadReallocationRequests()">↻ Refresh requests</button>
+          </div>
+          @if (reallocationError) { <p class="error-message" role="alert">{{ reallocationError }}</p> }
+          @if (reallocationMessage) { <p class="success-message" role="status">{{ reallocationMessage }}</p> }
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>From</th><th>To</th><th>Occupants</th><th>Reason</th><th>Requested by</th><th>Status / actions</th></tr></thead>
+              <tbody>
+                @for (request of reallocationRequests; track request.roomReallocationRequestId) {
+                  <tr>
+                    <td>{{ request.sourceRoomName }}</td>
+                    <td>{{ request.targetRoomName }}</td>
+                    <td>{{ request.requestedOccupants }}</td>
+                    <td>{{ request.reason }}</td>
+                    <td>{{ request.requesterName }}</td>
+                    <td>
+                      @if (request.status === 'Pending') {
+                        <button type="button" class="primary-btn" (click)="reviewReallocation(request, true)">Approve</button>
+                        <button type="button" class="danger-btn" (click)="reviewReallocation(request, false)">Reject</button>
+                      } @else {
+                        {{ request.status }}
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (reallocationRequests.length === 0) { <p class="empty-state">No reallocation requests yet.</p> }
+        </section>
+      } @else {
+        @if (reallocationError) { <p class="error-message" role="alert">{{ reallocationError }}</p> }
+        @if (reallocationMessage) { <p class="success-message" role="status">{{ reallocationMessage }}</p> }
+        <section class="monitoring">
+          <div class="section-header">
+            <div>
+              <h2>My Room Reallocation Requests</h2>
+              <p>Requests remain pending until an Administrator reviews them.</p>
+            </div>
+          </div>
+          @if (reallocationRequests.length > 0) {
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr><th>From</th><th>To</th><th>Occupants</th><th>Reason</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  @for (request of reallocationRequests; track request.roomReallocationRequestId) {
+                    <tr>
+                      <td>{{ request.sourceRoomName }}</td>
+                      <td>{{ request.targetRoomName }}</td>
+                      <td>{{ request.requestedOccupants }}</td>
+                      <td>{{ request.reason }}</td>
+                      <td>{{ request.status }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <p class="empty-state">No reallocation requests yet.</p>
+          }
+        </section>
+      }
+
+    }
+        <!-- =====================================================
+         5. DEPARTMENT MANAGEMENT
+    ====================================================== -->
+
+    @if (selectedSection === 'departments' && isAdministrator()) {
+
+      <section class="page-heading">
+
+        <div>
+          <span class="section-eyebrow">
+            ORGANIZATION MANAGEMENT
+          </span>
+
+          <h1>Department Directory</h1>
+
+          <p>
+            View all academic departments registered in the campus database.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="loadDepartments()">
+
+          ↻ Refresh Departments
+
+        </button>
+
+      </section>
+
+
+      <!-- DEPARTMENT SUMMARY -->
+
+      <section class="cards">
+
+        <article class="card">
+
+          <div class="card-icon">🏢</div>
+
+          <h3>Total Departments</h3>
+
+          <div class="value">
+            {{ departments.length }}
+          </div>
+
+          <small>Registered departments</small>
+
+        </article>
+
+
+        <article class="card">
+
+          <div class="card-icon">🏫</div>
+
+          <h3>Registered Spaces</h3>
+
+          <div class="value">
+            {{ rooms.length }}
+          </div>
+
+          <small>Across campus</small>
+
+        </article>
+
+
+        <article class="card">
+
+          <div class="card-icon">🔌</div>
+
+          <h3>Campus Equipment</h3>
+
+          <div class="value">
+            {{ equipment.length }}
+          </div>
+
+          <small>Registered equipment</small>
+
+        </article>
+
+      </section>
+
+
+      <!-- DEPARTMENT DIRECTORY TABLE -->
+
+      <section class="monitoring">
+
+        <div class="section-header">
+
+          <div>
+
+            <h2>Campus Departments</h2>
+
+            <p>
+              Department information retrieved directly from the Department API.
+            </p>
+
+          </div>
+
+          <span class="analytics-badge">
+            DATABASE CONNECTED
+          </span>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="filter-toolbar">
+
+          <label class="filter-search">
+
+            <span>⌕</span>
+
+            <input
+              type="search"
+              placeholder="Search department name, code or description..."
+              aria-label="Search departments">
+
+          </label>
+
+          <span class="filter-count">
+            {{ departments.length }} departments
+          </span>
+
+        </div>
+
+
+        @if (departmentsLoading) {
+
+          <p>Loading departments...</p>
+
+        }
+
+
+        @if (departmentError) {
+
+          <div class="error-message">
+            {{ departmentError }}
+          </div>
+
+        }
+
+
+        @if (!departmentsLoading && !departmentError && departments.length > 0) {
+
+          <div class="table-responsive">
+
+            <table class="data-table department-table">
+
+              <thead>
+
+                <tr>
+
+                  <th>Department ID</th>
+
+                  <th>Department Name</th>
+
+                  <th>Department Code</th>
+
+
+                  <th>Description</th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                @for (
+                  department of departments;
+                  track department.departmentId
+                ) {
+
+                  <tr>
+
+                    <td>
+
+                      <span class="table-id">
+                        #{{ department.departmentId }}
+                      </span>
+
+                    </td>
+
+
+                    <td>
+
+                      <div class="table-primary">
+
+                        <span class="table-icon">
+                          🏢
+                        </span>
+
+                        <strong>
+                          {{ department.departmentName }}
+                        </strong>
+
+                      </div>
+
+                    </td>
+
+
+                    <td>
+
+                      <span class="code-badge">
+                        {{ department.departmentCode }}
+                      </span>
+
+                    </td>
+
+
+                    <td>
+
+                      {{ department.description || 'No description available' }}
+
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        }
+
+
+        @if (!departmentsLoading && !departmentError && departments.length === 0) {
+
+          <div class="empty-state compact-empty">
+
+            <span>⌕</span>
+
+            <h3>No departments found</h3>
+
+            <p>
+              Try searching with another department name or code.
+            </p>
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+        <!-- =====================================================
+         6. PERFORMANCE INSIGHTS
+    ====================================================== -->
+
+    @if (selectedSection === 'analytics') {
+
+      <section class="page-heading">
+
+        <div>
+          <span class="section-eyebrow">CAMPUS PERFORMANCE</span>
+
+          <h1>Performance Insights</h1>
+
+          <p>
+            Explore campus resource utilization and operational performance.
+          </p>
+        </div>
+
+
+      </section>
+
+
+      <section class="cards">
+
+        <article class="card">
+          <div class="card-icon">🏢</div>
+          <h3>Departments</h3>
+          <div class="value">{{ departments.length }}</div>
+          <small>Registered departments</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🏫</div>
+          <h3>Total Spaces</h3>
+          <div class="value">{{ rooms.length }}</div>
+          <small>Registered campus spaces</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🔌</div>
+          <h3>Equipment</h3>
+          <div class="value">{{ equipment.length }}</div>
+          <small>Registered equipment</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Active Load</h3>
+          <div class="value">{{ getLightingLoad() | number }} W</div>
+          <small>Calculated equipment load</small>
+        </article>
+
+      </section>
+
+
+      <section class="monitoring">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Campus Utilization Summary</h2>
+            <p>Current database-backed infrastructure statistics.</p>
+          </div>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+          <table class="data-table">
+
+            <thead>
+              <tr>
+                <th>Performance Indicator</th>
+                <th>Current Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>Available Spaces</td>
+                <td>{{ getAvailableRoomCount() }}</td>
+                <td>Rooms currently marked available</td>
+              </tr>
+
+              <tr>
+                <td>Active Equipment</td>
+                <td>{{ getActiveEquipmentCount() }}</td>
+                <td>Equipment switched ON</td>
+              </tr>
+
+              <tr>
+                <td>Inactive Equipment</td>
+                <td>{{ getInactiveEquipmentCount() }}</td>
+                <td>Equipment switched OFF</td>
+              </tr>
+
+              <tr>
+                <td>Equipment Requiring Maintenance</td>
+                <td>{{ getNonOperationalEquipmentCount() }}</td>
+                <td>Equipment marked non-operational</td>
+              </tr>
+
+              <tr>
+                <td>Total Room Capacity</td>
+                <td>{{ getTotalRoomCapacity() }}</td>
+                <td>Combined seating capacity</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <section class="monitoring">
+        <h2>Energy Performance</h2>
+
+        <p class="resource-caption">
+          Actual readings, costs, and recommendations from campus records.
+        </p>
+
+        <div class="filter-toolbar">
+          <label for="analyticsPeriod">Reporting period</label>
+          <select id="analyticsPeriod"
+            [(ngModel)]="selectedAnalyticsPeriod"
+            (change)="updateAnalytics()">
+            @for (period of analyticsPeriod; track period) {
+              <option [value]="period">{{ period }}</option>
+            }
+          </select>
+          <button type="button" class="secondary-btn" (click)="exportAnalyticsCSV()">
+            Export room report
+          </button>
+        </div>
+
+        <div class="energy-calculator">
+
+          <div>
+            <span>Energy Consumption</span>
+            <strong>{{ analyticsTotalEnergy | number:'1.0-2' }} kWh</strong>
+          </div>
+
+          <div>
+            <span>Recorded Energy Cost</span>
+            <strong>₹{{ analyticsCost | number:'1.2-2' }}</strong>
+          </div>
+
+          <div>
+            <span>Peak Reading</span>
+            <strong>{{ analyticsPeakUsage | number:'1.0-2' }} kWh</strong>
+          </div>
+
+          <div>
+            <span>Potential Energy Saved</span>
+            <strong>{{ energyOptimizationSummary?.totalEnergySavedKWh || 0 | number:'1.0-3' }} kWh</strong>
+          </div>
+
+          <div>
+            <span>Potential Cost Saved</span>
+            <strong>₹{{ energyOptimizationSummary?.totalCostSaved || 0 | number:'1.2-2' }}</strong>
+          </div>
+
+        </div>
+
+        @if (energyOptimizationError) {
+          <p class="error-message">{{ energyOptimizationError }}</p>
+        }
+
+        <h3>Recorded Consumption by Period</h3>
+        @if (analyticsChartData.length > 0) {
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr><th>Period</th><th>Energy Consumed</th></tr>
+              </thead>
+              <tbody>
+                @for (point of analyticsChartData; track point.label) {
+                  <tr><td>{{ point.label }}</td><td>{{ point.value | number:'1.0-2' }} kWh</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p>No meter readings are available for this period.</p>
+        }
+
+        @if (energyOptimizationSummary; as optimization) {
+          <h3>Energy Recommendations and Anomalies</h3>
+          @if (optimization.recommendations.length === 0 && optimization.highConsumptionRooms.length === 0) {
+            <p>No energy recommendations or unusually high room readings were found.</p>
+          }
+          @for (item of optimization.recommendations; track item.equipmentId) {
+            <p>{{ item.recommendation }} Estimated savings: {{ item.energySavedKWh | number:'1.0-3' }} kWh / ₹{{ item.costSaved | number:'1.2-2' }}.</p>
+          }
+          @for (room of optimization.highConsumptionRooms; track room.roomId) {
+            <p class="error-message">{{ room.roomName }} used {{ room.current24HourKWh | number:'1.0-2' }} kWh in the last 24 hours, above its recent baseline.</p>
+          }
+        }
+
+      </section>
+
+    }
+        <!-- =====================================================
+         MAINTENANCE MANAGEMENT
+    ====================================================== -->
+
+    @if (selectedSection === 'maintenance') {
+
+      <section class="page-heading">
+        <div>
+          <span class="section-eyebrow">CAMPUS EQUIPMENT CARE</span>
+          <h1>Maintenance Management</h1>
+          <p>Report damage, approve repairs and track equipment through completion.</p>
+        </div>
+        <button type="button" class="secondary-btn"
+          (click)="loadMaintenanceReports(); loadEquipment()">
+          ↻ Refresh Maintenance
+        </button>
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <div class="card-icon">📝</div>
+          <h3>Reported</h3>
+          <div class="value">{{ getMaintenanceCount('Reported') }}</div>
+          <small>Waiting for Administrator approval</small>
+        </article>
+        <article class="card">
+          <div class="card-icon">✓</div>
+          <h3>Approved</h3>
+          <div class="value">{{ getMaintenanceCount('Approved') }}</div>
+          <small>Ready to begin repair</small>
+        </article>
+        <article class="card">
+          <div class="card-icon">🔧</div>
+          <h3>In Progress</h3>
+          <div class="value">{{ getMaintenanceCount('In Progress') }}</div>
+          <small>Currently under repair</small>
+        </article>
+        <article class="card">
+          <div class="card-icon">✓</div>
+          <h3>Completed</h3>
+          <div class="value">{{ getMaintenanceCount('Completed') }}</div>
+          <small>Repair work completed</small>
+        </article>
+      </section>
+
+      @if (isFacilityManager()) {
+        <section class="monitoring">
+          <div class="section-header">
+            <div>
+              <h2>Report Damaged Equipment</h2>
+              <p>Submitted equipment is marked unavailable while the report is open.</p>
+            </div>
+          </div>
+          <form #maintenanceNgForm="ngForm" (ngSubmit)="submitMaintenanceReport()">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="maintenanceEquipment">Equipment</label>
+                <select id="maintenanceEquipment" name="maintenanceEquipment"
+                  [(ngModel)]="maintenanceForm.equipmentId" required>
+                  <option [ngValue]="0">Select equipment</option>
+                  @for (item of equipment; track item.equipmentId) {
+                    <option [ngValue]="item.equipmentId">
+                      {{ item.equipmentName }} — {{ getEquipmentRoomName(item.roomId) }}
+                    </option>
+                  }
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="repairDuration">Expected repair duration (hours)</label>
+                <input id="repairDuration" name="repairDuration" type="number"
+                  min="0.25" max="10000" step="0.25"
+                  [(ngModel)]="maintenanceForm.expectedRepairDurationHours" required>
+              </div>
+              <div class="form-group">
+                <label for="repairCompletionDate">Expected completion date</label>
+                <input id="repairCompletionDate" name="repairCompletionDate" #repairDate="ngModel"
+                  type="date" [min]="minimumMaintenanceDate"
+                  [(ngModel)]="maintenanceForm.expectedCompletionDate"
+                  (ngModelChange)="maintenanceDateServerError = ''" required>
+                @if (repairDate.errors?.['required'] &&
+                    (repairDate.touched || maintenanceNgForm.submitted)) {
+                  <span class="error-message" role="alert">Expected completion date is required.</span>
+                } @else if (maintenanceForm.expectedCompletionDate &&
+                    !isMaintenanceDateAllowed(maintenanceForm.expectedCompletionDate) &&
+                    (repairDate.touched || maintenanceNgForm.submitted)) {
+                  <span class="error-message" role="alert">Expected completion date must be today or a future date.</span>
+                }
+                @if (maintenanceDateServerError) {
+                  <span class="error-message" role="alert">{{ maintenanceDateServerError }}</span>
+                }
+              </div>
+              <div class="form-group">
+                <label for="damageDescription">Damage description</label>
+                <textarea id="damageDescription" name="damageDescription"
+                  maxlength="2000" rows="4"
+                  [(ngModel)]="maintenanceForm.description"
+                  placeholder="Describe the damage and any symptoms" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="primary-btn"
+              [disabled]="maintenanceSaving || maintenanceNgForm.invalid ||
+                (maintenanceForm.expectedCompletionDate !== '' &&
+                  !isMaintenanceDateAllowed(maintenanceForm.expectedCompletionDate))">
+              {{ maintenanceSaving ? 'Submitting...' : 'Submit Maintenance Report' }}
+            </button>
+          </form>
+        </section>
+      }
+
+      @if (maintenanceMessage) {
+        <p class="success-message">{{ maintenanceMessage }}</p>
+      }
+      @if (maintenanceError) {
+        <p class="error-message">{{ maintenanceError }}</p>
+      }
+      @if (maintenanceLoading) {
+        <div class="empty-state">Loading maintenance reports...</div>
+      }
+
+      <section class="monitoring">
+        <div class="section-header">
+          <div>
+            <h2>Maintenance Reports</h2>
+            <p>Repair workflow: Reported → Approved → In Progress → Completed.</p>
+          </div>
+          <span class="filter-count">{{ maintenanceReports.length }} reports</span>
+        </div>
+        @if (maintenanceReports.length > 0) {
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Equipment / Room</th>
+                  <th>Damage Description</th>
+                  <th>Reported By</th>
+                  <th>Expected Repair</th>
+                  <th>Status</th>
+                  <th>Workflow</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (report of maintenanceReports; track report.maintenanceReportId) {
+                  <tr>
+                    <td>
+                      <strong>{{ report.equipmentName }}</strong><br>
+                      {{ report.roomName }}
+                    </td>
+                    <td>{{ report.description }}</td>
+                    <td>{{ report.reportedByName }}</td>
+                    <td>
+                      {{ report.expectedRepairDurationHours }} h<br>
+                      {{ report.expectedCompletionDate | date:'medium':'+0530' }}
+                    </td>
+                    <td>{{ report.status }}</td>
+                    <td>
+                      @if (isAdministrator() && report.status === 'Reported') {
+                        <button type="button" class="update-btn"
+                          [disabled]="maintenanceBusyReportId === report.maintenanceReportId"
+                          (click)="updateMaintenanceStatus(report, 'Approved')">
+                          Approve
+                        </button>
+                      }
+                      @if (report.status === 'Approved') {
+                        <button type="button" class="update-btn"
+                          [disabled]="maintenanceBusyReportId === report.maintenanceReportId"
+                          (click)="updateMaintenanceStatus(report, 'In Progress')">
+                          Start Repair
+                        </button>
+                      }
+                      @if (report.status === 'In Progress') {
+                        <button type="button" class="update-btn"
+                          [disabled]="maintenanceBusyReportId === report.maintenanceReportId"
+                          (click)="updateMaintenanceStatus(report, 'Completed')">
+                          Mark Completed
+                        </button>
+                      }
+                      @if (report.status === 'Completed') {
+                        <span>Completed {{ report.completedAt | date:'medium':'+0530' }}</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else if (!maintenanceLoading && !maintenanceError) {
+          <div class="empty-state compact-empty">
+            <h3>No maintenance reports yet</h3>
+            <p>New equipment damage reports will appear here.</p>
+          </div>
+        }
+      </section>
+
+    }
+
+    <!-- =====================================================
+         ALERT MANAGEMENT
+    ====================================================== -->
+
+    @if (selectedSection === 'alerts') {
+
+      <section class="page-heading">
+
+        <div>
+          <span class="section-eyebrow">CAMPUS NOTIFICATIONS</span>
+
+          <h1>Alerts & Notifications</h1>
+
+          <p>
+            Monitor equipment issues and campus operational alerts.
+          </p>
+        </div>
+
+      </section>
+
+
+      <section class="cards">
+
+        <article class="card">
+          <div class="card-icon">🔔</div>
+          <h3>Open Alerts</h3>
+          <div class="value">{{ getOpenAlertCount() }}</div>
+          <small>Alerts requiring attention</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🚨</div>
+          <h3>Critical Alerts</h3>
+          <div class="value">{{ getCriticalAlertCount() }}</div>
+          <small>High-priority alerts</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🔧</div>
+          <h3>Equipment Issues</h3>
+          <div class="value">{{ getNonOperationalEquipmentCount() }}</div>
+          <small>Non-operational equipment</small>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">✓</div>
+          <h3>Resolved Alerts</h3>
+          <div class="value">{{ getResolvedAlertCount() }}</div>
+          <small>Successfully resolved</small>
+        </article>
+
+      </section>
+
+
+      <section class="monitoring">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Alert Centre</h2>
+            <p>Review and manage campus notifications.</p>
+          </div>
+
+        </div>
+
+
+        <div class="filter-toolbar">
+
+          <label class="filter-search">
+            <span>⌕</span>
+
+            <input
+              type="search"
+              placeholder="Search alerts..."
+              [(ngModel)]="alertSearch"
+              aria-label="Search alerts">
+
+          </label>
+
+
+          <select
+            [(ngModel)]="alertStatusFilter"
+            aria-label="Filter alerts by status">
+
+            <option value="All">All Alerts</option>
+            <option value="Open">Open</option>
+            <option value="Acknowledged">Acknowledged</option>
+            <option value="Resolved">Resolved</option>
+
+          </select>
+
+          <select
+            [(ngModel)]="alertSeverityFilter"
+            aria-label="Filter alerts by priority">
+
+            <option value="All">All Priorities</option>
+            <option value="Critical">Critical</option>
+            <option value="Warning">Warning</option>
+            <option value="Information">Information</option>
+
+          </select>
+
+        </div>
+
+
+        @if (filteredAlerts.length > 0) {
+
+          <div class="alert-list">
+
+            @for (alert of filteredAlerts; track alert.alertId) {
+
+              <article class="alert-card">
+
+                <div class="alert-icon">
+                  🚨
+                </div>
+
+                <div class="alert-content">
+
+                  <div class="alert-title-row">
+
+                    <h3>{{ alert.title }}</h3>
+
+                    <span class="status-badge">
+                      {{ alert.status }}
+                    </span>
+
+                  </div>
+
+                  <p>{{ alert.description }}</p>
+
+                  <div class="alert-meta">
+
+                    <span>
+                      Category: {{ alert.category }}
+                    </span>
+
+                    <span>
+                      Priority: {{ alert.severity }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <div class="alert-actions">
+
+                  @if (alert.status === 'Open') {
+                    <button
+                      type="button"
+                      class="secondary-btn"
+                      (click)="acknowledgeAlert(alert.alertId)">
+                      Acknowledge
+                    </button>
+                  }
+
+                  @if (alert.status !== 'Resolved') {
+                    <button
+                      type="button"
+                      class="primary-btn"
+                      (click)="resolveAlert(alert.alertId)">
+                      Mark Resolved
+                    </button>
+                  }
+
+                </div>
+
+              </article>
+
+            }
+
+          </div>
+
+        } @else {
+
+          <div class="empty-state">
+
+            <span>✓</span>
+
+            <h3>No alerts found</h3>
+
+            <p>
+              There are no alerts matching your current search or filter.
+            </p>
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+
+    <!-- =====================================================
+         8. SYSTEM SETTINGS
+    ====================================================== -->
+
+    @if (selectedSection === 'settings' && isAdministrator()) {
+
+      <section class="page-heading">
+
+        <div>
+          <span class="section-eyebrow">SYSTEM CONFIGURATION</span>
+
+          <h1>System Settings</h1>
+
+          <p>
+            Configure campus monitoring and energy optimization preferences.
+          </p>
+        </div>
+
+      </section>
+
+
+      <section class="monitoring settings-container">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Optimization Preferences</h2>
+            <p>Enable or disable the available system preferences.</p>
+          </div>
+
+          <span class="analytics-badge">
+            CONFIGURATION
+          </span>
+
+        </div>
+
+
+        <div class="settings-list">
+
+
+          <!-- ENERGY OPTIMIZATION -->
+
+          <div class="setting-item">
+
+            <div class="setting-information">
+
+              <span class="setting-icon">⚡</span>
+
+              <div>
+                <h3>Energy Optimization</h3>
+
+                <p>
+                  Enable energy optimization preferences for campus resources.
+                </p>
+              </div>
+
+            </div>
+
+            <label class="switch">
+
+              <input
+                type="checkbox"
+                [(ngModel)]="energyOptimization">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+
+          <!-- AUTOMATIC LIGHTING -->
+
+          <div class="setting-item">
+
+            <div class="setting-information">
+
+              <span class="setting-icon">💡</span>
+
+              <div>
+                <h3>Automatic Lighting</h3>
+
+                <p>
+                  Enable automatic lighting management preferences.
+                </p>
+              </div>
+
+            </div>
+
+            <label class="switch">
+
+              <input
+                type="checkbox"
+                [(ngModel)]="automaticLighting">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+
+          <!-- ENERGY ALERTS -->
+
+          <div class="setting-item">
+
+            <div class="setting-information">
+
+              <span class="setting-icon">🔔</span>
+
+              <div>
+                <h3>Energy Alerts</h3>
+
+                <p>
+                  Enable notifications related to energy usage.
+                </p>
+              </div>
+
+            </div>
+
+            <label class="switch">
+
+              <input
+                type="checkbox"
+                [(ngModel)]="energyAlerts">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+
+          <!-- ENERGY CONSUMPTION THRESHOLD -->
+
+          <div class="setting-item">
+
+            <div class="setting-information">
+
+              <span class="setting-icon">⚡</span>
+
+              <div>
+                <h3>Energy Consumption Threshold</h3>
+
+                <p>
+                  Create a warning when an individual room reading exceeds this value.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label for="energyThreshold">Maximum Energy Usage (kWh)</label>
+              <input
+                id="energyThreshold"
+                name="energyThreshold"
+                type="number"
+                min="1"
+                step="0.01"
+                [(ngModel)]="energyThreshold"
+                [disabled]="!energyAlerts"
+                placeholder="For example, 400">
+            </div>
+
+          </div>
+
+
+          <!-- ROOM MONITORING -->
+
+          <div class="setting-item">
+
+            <div class="setting-information">
+
+              <span class="setting-icon">🏫</span>
+
+              <div>
+                <h3>Room Monitoring</h3>
+
+                <p>
+                  Enable campus room monitoring preferences.
+                </p>
+              </div>
+
+            </div>
+
+            <label class="switch">
+
+              <input
+                type="checkbox"
+                [(ngModel)]="roomMonitoring">
+
+              <span class="slider"></span>
+
+            </label>
+
+          </div>
+
+
+        </div>
+
+
+        @if (settingsMessage) {
+          <p class="success-message" role="status">{{ settingsMessage }}</p>
+        }
+
+        @if (settingsError) {
+          <p class="error-message" role="alert">{{ settingsError }}</p>
+        }
+
+        <div class="settings-footer">
+
+          <button
+            type="button"
+            class="primary-btn"
+            (click)="saveSettings()">
+
+            Save Settings
+
+          </button>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    <!-- =====================================================
+         9. APPLICATION FOOTER
+    ====================================================== -->
+
+    <footer class="app-footer">
+
+      <div>
+
+        <strong>EcoNexus</strong>
+
+        <p>
+          Campus Resource Utilization and Energy Optimization System
+        </p>
+
+      </div>
+
+      <span>
+        Smart Campus Management
+      </span>
+
+    </footer>
+
+  </main>
+
+</div>
+
+}
